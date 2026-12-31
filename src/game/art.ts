@@ -72,9 +72,9 @@ class PixelArtCache {
     for (let v = 0; v < 3; v++) {
       const { c, ctx } = this.makeCanvas(64, 64);
       const gg = ctx.createLinearGradient(0, 0, 64, 64);
-      gg.addColorStop(0, '#5a9949');
-      gg.addColorStop(0.55, '#4b823e');
-      gg.addColorStop(1, '#3d6f33');
+      gg.addColorStop(0, '#64845a');
+      gg.addColorStop(0.55, '#587a50');
+      gg.addColorStop(1, '#496b43');
       ctx.fillStyle = gg;
       ctx.fillRect(0, 0, 64, 64);
       // Soft organic dithered grass patches
@@ -121,12 +121,12 @@ class PixelArtCache {
     // Textured Jakarta Cobblestone & Tactile Sidewalk (64x64 crisp stone bevels)
     for (const type of ['sidewalk', 'sidewalk_tactile']) {
       const { c, ctx } = this.makeCanvas(64, 64);
-      this.px(ctx, 0, 0, 64, 64, '#6c6365');
+      this.px(ctx, 0, 0, 64, 64, '#777174');
       const pavers = [
-        [1, 1, 30, 30, '#ada39f'],
-        [33, 1, 30, 30, '#a39996'],
-        [1, 33, 30, 30, '#a69c99'],
-        [33, 33, 30, 30, '#b3a9a5']
+        [1, 1, 30, 30, '#b8afa7'],
+        [33, 1, 30, 30, '#afa69f'],
+        [1, 33, 30, 30, '#b6aca4'],
+        [33, 33, 30, 30, '#c0b6ad']
       ] as const;
       for (const [px, py, pw, ph, col] of pavers) {
         const pg = ctx.createLinearGradient(px, py, px, py + ph);
@@ -163,9 +163,9 @@ class PixelArtCache {
         rg.addColorStop(0.5, '#314963');
         rg.addColorStop(1, '#25364a');
       } else {
-        rg.addColorStop(0, '#2f3340');
-        rg.addColorStop(0.5, '#393e4d');
-        rg.addColorStop(1, '#2c303c');
+        rg.addColorStop(0, '#39414b');
+        rg.addColorStop(0.5, '#414955');
+        rg.addColorStop(1, '#333b46');
       }
       ctx.fillStyle = rg;
       ctx.fillRect(0, 0, 64, 64);
@@ -230,9 +230,9 @@ class PixelArtCache {
     {
       const { c, ctx } = this.makeCanvas(64, 64);
       const wg = ctx.createLinearGradient(0, 0, 64, 64);
-      wg.addColorStop(0, '#2b86b0');
-      wg.addColorStop(0.5, '#247299');
-      wg.addColorStop(1, '#1d5d80');
+      wg.addColorStop(0, '#4b8294');
+      wg.addColorStop(0.5, '#3e7186');
+      wg.addColorStop(1, '#345d73');
       ctx.fillStyle = wg;
       ctx.fillRect(0, 0, 64, 64);
       this.oval(ctx, 18, 20, 17, 9, '#3296c2', 2);
@@ -558,7 +558,7 @@ class PixelArtCache {
   }
 
   private buildVehicles() {
-    const OL = '#3a2822';
+    const OL = '#40332f';
     // 1. 112x56 Navy & Gold Double-Decker Bus (matching reference sheet)
     {
       const { c, ctx } = this.makeCanvas(112, 56);
@@ -762,7 +762,7 @@ class PixelArtCache {
         }
         // Roof diamond pantograph on cars 0 & 1
         if (i < 2) {
-          this.px(ctx, ox + 46, 3, 24, 2, '#3a2822');
+          this.px(ctx, ox + 46, 3, 24, 2, '#40332f');
           this.px(ctx, ox + 51, 5, 14, 2, '#595254');
           this.px(ctx, ox + 48, 7, 4, 7, '#4a4345');
           this.px(ctx, ox + 64, 7, 4, 7, '#4a4345');
@@ -818,7 +818,7 @@ class PixelArtCache {
       w: number,
       h: number,
       fill: string,
-      outline = '#251c20'
+      outline = '#40332f'
     ) => {
       this.px(ctx, x, y, w, h, outline);
       this.px(ctx, x + 1, y + 1, w - 2, h - 2, fill);
@@ -830,8 +830,8 @@ class PixelArtCache {
       this.oval(ctx, 32, 71, 23, 6, 'rgba(0,0,0,0.24)', 2);
       this.oval(ctx, 32, 70, 15, 4, 'rgba(0,0,0,0.18)', 2);
       // Tapered curved trunk & mossy roots with crisp bark texture
-      this.px(ctx, 24, 44, 16, 27, '#21130e');
-      this.px(ctx, 20, 65, 24, 7, '#21130e');
+      this.px(ctx, 24, 44, 16, 27, '#49372b');
+      this.px(ctx, 20, 65, 24, 7, '#49372b');
       this.px(ctx, 26, 45, 12, 25, '#7a4b29');
       this.px(ctx, 22, 66, 20, 5, '#6e4123');
       this.px(ctx, 26, 45, 4, 24, '#a16b40');
@@ -2299,7 +2299,7 @@ class PixelArtCache {
   }
 
   private buildBuildings() {
-    const OUT = '#3a2822';
+    const OUT = '#40332f';
 
     const box = (
       ctx: CanvasRenderingContext2D,
@@ -2748,13 +2748,13 @@ class PixelArtCache {
       const W = 640;
       const H = 448;
       const { c, ctx } = this.makeCanvas(W, H);
-      box(ctx, 16, 98, W - 32, H - 106, '#7a523c', '#3a2822');
+      box(ctx, 16, 98, W - 32, H - 106, '#7a523c', '#40332f');
       for (let wy = 114; wy < H - 18; wy += 20) {
         this.px(ctx, 20, wy, W - 40, 2, 'rgba(58,40,34,0.22)');
       }
       slopedRoof(ctx, 6, 8, W - 12, 96, '#5c4942', '#7a645a', '#40322d');
       // Cozy wooden fascia signboard with glowing coffee icon
-      box(ctx, 64, 68, W - 128, 78, '#5a3b2c', '#3a2822');
+      box(ctx, 64, 68, W - 128, 78, '#5a3b2c', '#40332f');
       this.px(ctx, 72, 76, W - 144, 62, '#6d4735');
       // Pixel coffee cup icon
       this.px(ctx, 104, 102, 30, 22, '#f7e6c4');
@@ -2769,13 +2769,13 @@ class PixelArtCache {
       // Striped warm terracotta-cream scalloped awning
       awning(ctx, 26, 152, W - 52, 26, '#9c5238', '#f5e8d3');
       // Huge warm glowing transparent shopfront windows revealing cozy cafe interior
-      box(ctx, 32, 184, W - 64, 212, '#4a3228', '#3a2822');
+      box(ctx, 32, 184, W - 64, 212, '#4a3228', '#40332f');
       this.px(ctx, 44, 194, W - 88, 192, '#5c4334');
       this.px(ctx, 44, 294, W - 88, 92, '#d1b088');
       this.px(ctx, 44, 194, W - 88, 98, '#ead0ab');
       // Glowing warm pendant lamps + round cafe tables inside
       for (const lx of [126, 232, 408, 514]) {
-        this.px(ctx, lx, 194, 3, 24, '#3a2822');
+        this.px(ctx, lx, 194, 3, 24, '#40332f');
         this.px(ctx, lx - 9, 218, 22, 12, '#ffeb9e');
         this.oval(ctx, lx + 2, 250, 46, 36, 'rgba(255, 222, 138, 0.36)', 4);
       }
@@ -2792,14 +2792,14 @@ class PixelArtCache {
       this.px(ctx, 212, 192, 10, 196, '#4a3228');
       this.px(ctx, 418, 192, 10, 196, '#4a3228');
       // Central glass wood double door
-      box(ctx, 284, 236, 72, 178, '#4a3228', '#3a2822');
+      box(ctx, 284, 236, 72, 178, '#4a3228', '#40332f');
       this.px(ctx, 294, 246, 24, 158, '#f0d5a3');
       this.px(ctx, 322, 246, 24, 158, '#f0d5a3');
       this.px(ctx, 316, 318, 4, 16, '#ffd166');
       this.px(ctx, 324, 318, 4, 16, '#ffd166');
       // Wooden window planter boxes flanking the doorway
       for (const px of [44, 150, 428, 520]) {
-        box(ctx, px, 386, 78, 30, '#855336', '#3a2822');
+        box(ctx, px, 386, 78, 30, '#855336', '#40332f');
         this.oval(ctx, px + 22, 380, 18, 10, '#5a944d', 2);
         this.oval(ctx, px + 42, 377, 20, 12, '#6ba65c', 2);
         this.oval(ctx, px + 60, 381, 16, 9, '#4c8040', 2);
@@ -3052,10 +3052,10 @@ class PixelArtCache {
       const W = 512;
       const H = 384;
       const { c, ctx } = this.makeCanvas(W, H);
-      box(ctx, 18, 102, W - 36, H - 112, '#f5ebdf', '#3a2822');
+      box(ctx, 18, 102, W - 36, H - 112, '#f5ebdf', '#40332f');
       this.speckle(ctx, 24, 108, W - 48, H - 124, '#e8d8c5', 4, 4, 5);
       slopedRoof(ctx, 8, 12, W - 16, 94, '#b85c6e', '#d6788a', '#8c3f4e');
-      box(ctx, 36, 114, W - 72, 42, '#d47488', '#3a2822');
+      box(ctx, 36, 114, W - 72, 42, '#d47488', '#40332f');
       ctx.fillStyle = '#fffaf5';
       ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
@@ -3077,12 +3077,12 @@ class PixelArtCache {
       const fCols = ['#ff7a99', '#ffd166', '#b88ae6', '#ffa07a', '#fff0b3'];
       for (let fx = 42; fx < W - 68; fx += 44) {
         if (fx > W / 2 - 58 && fx < W / 2 + 22) continue;
-        box(ctx, fx, 294, 34, 48, '#87573b', '#3a2822');
+        box(ctx, fx, 294, 34, 48, '#87573b', '#40332f');
         this.oval(ctx, fx + 17, 290, 16, 12, '#5a944d', 2);
         this.px(ctx, fx + 8, 282, 9, 9, fCols[(fx / 44) % 5]);
         this.px(ctx, fx + 20, 284, 8, 8, fCols[(fx / 44 + 2) % 5]);
       }
-      box(ctx, W / 2 - 44, 218, 88, 146, '#6e4938', '#3a2822');
+      box(ctx, W / 2 - 44, 218, 88, 146, '#6e4938', '#40332f');
       this.px(ctx, W / 2 - 36, 226, 72, 130, '#f5d9a8');
       this.px(ctx, W / 2 + 20, 288, 6, 10, '#ffd166');
       box(ctx, W / 2 - 32, 354, 64, 14, '#b88a5a', OUT);
@@ -3613,23 +3613,23 @@ class PixelArtCache {
       const W = 512;
       const H = 448;
       const { c, ctx } = this.makeCanvas(W, H);
-      box(ctx, 18, 108, W - 36, H - 118, '#f5e8d2', '#3a2822');
+      box(ctx, 18, 108, W - 36, H - 118, '#f5e8d2', '#40332f');
       this.speckle(ctx, 24, 114, W - 48, H - 130, '#e8d5b8', 4, 4, 5);
       slopedRoof(ctx, 8, 12, W - 16, 98, '#b84238', '#d45a50', '#872a22');
       // Iconic Warung Madura Red-Yellow-White Signboard
-      box(ctx, 34, 102, W - 68, 60, '#c4312d', '#3a2822');
+      box(ctx, 34, 102, W - 68, 60, '#c4312d', '#40332f');
       box(ctx, 42, 110, W - 84, 44, '#fff7e6', '#e0a836');
       ctx.fillStyle = '#c4312d';
       ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('WARUNG MADURA', W / 2, 134);
-      ctx.fillStyle = '#3a2822';
+      ctx.fillStyle = '#40332f';
       ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('BUKA 24 JAM • PULSA • E-MONEY • BENSIN', W / 2, 149);
       // Striped red-cream awning
       awning(ctx, 28, 166, W - 56, 22, '#c4312d', '#fff3d6');
       // Bright open shopfront filled with snacks, drinks cooler & hanging coffee sachets
-      box(ctx, 36, 192, W - 72, 196, '#5a3b2c', '#3a2822');
+      box(ctx, 36, 192, W - 72, 196, '#5a3b2c', '#40332f');
       this.px(ctx, 44, 200, W - 88, 180, '#f5dfb8');
       // Left noodle & snack shelves
       const sCols = ['#e63946', '#ffd166', '#2a9d8f', '#f4a261', '#4ea8de'];
@@ -3640,7 +3640,7 @@ class PixelArtCache {
         }
       }
       // Chilled drinks glass fridge on right
-      box(ctx, 344, 212, 92, 142, '#3c5470', '#3a2822');
+      box(ctx, 344, 212, 92, 142, '#3c5470', '#40332f');
       this.px(ctx, 352, 220, 76, 126, '#bfe8ff');
       for (let ry = 232; ry < 332; ry += 24) {
         this.px(ctx, 356, ry + 14, 68, 3, '#7294b8');
@@ -3650,14 +3650,14 @@ class PixelArtCache {
       }
       // Hanging glowing bulbs + front wooden counter + Pertamini bottle rack
       for (const lx of [120, 256, 390]) {
-        this.px(ctx, lx, 200, 3, 18, '#3a2822');
+        this.px(ctx, lx, 200, 3, 18, '#40332f');
         this.px(ctx, lx - 5, 218, 13, 8, '#ffeb9e');
         this.oval(ctx, lx + 1, 232, 34, 24, 'rgba(255,232,145,0.34)', 3);
       }
-      box(ctx, 52, 314, 198, 62, '#8c5a37', '#3a2822');
+      box(ctx, 52, 314, 198, 62, '#8c5a37', '#40332f');
       this.px(ctx, 56, 318, 190, 12, '#b87f4f');
       // Pertamini glass fuel bottles rack right side
-      box(ctx, 270, 326, 62, 52, '#734a2d', '#3a2822');
+      box(ctx, 270, 326, 62, 52, '#734a2d', '#40332f');
       for (let fx = 276; fx < 326; fx += 12) {
         this.px(ctx, fx, 310, 8, 16, '#87c4eb');
         this.px(ctx, fx + 1, 316, 6, 10, '#f2c14e');
@@ -3687,7 +3687,7 @@ class PixelArtCache {
       const W = bCanvas.width;
       const H = bCanvas.height;
 
-      // 1) Color harmony pass: convert harsh blacks to warm espresso (#3a2822) & gently calm hyper-saturated tones
+      // 1) Color harmony pass: convert harsh blacks to warm espresso (#40332f) & gently calm hyper-saturated tones
       const img = bCtx.getImageData(0, 0, W, H);
       const d = img.data;
       for (let i = 0; i < d.length; i += 4) {
