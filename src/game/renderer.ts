@@ -158,9 +158,9 @@ function drawPillLabel(
   const x = Math.round(cx - w / 2);
   const y = Math.round(cy - h);
 
-  ctx.fillStyle = 'rgba(39, 33, 31, 0.88)';
+  ctx.fillStyle = 'rgba(30, 34, 48, 0.94)';
   ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = 'rgba(235, 222, 199, 0.08)';
+  ctx.fillStyle = 'rgba(244, 235, 218, 0.07)';
   ctx.fillRect(x + 2, y + 2, Math.max(0, w - 4), 3);
   ctx.strokeStyle = borderColor;
   ctx.lineWidth = 1;
@@ -595,7 +595,7 @@ function drawInteriorSouthWall(ctx: CanvasRenderingContext2D, map: GameMap) {
   } else {
     ctx.fillStyle = '#291a16';
     ctx.fillRect(doorX - 4, wallY + 2, TILE + 8, TILE - 2);
-    ctx.fillStyle = '#8c5a37';
+    ctx.fillStyle = '#a06c47';
     ctx.fillRect(doorX, wallY + 6, TILE, TILE - 8);
     ctx.fillStyle = '#a86e44';
     ctx.fillRect(doorX + 3, wallY + 9, TILE - 6, TILE - 14);
@@ -714,7 +714,7 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     }
   }
   // Stone foundation baseboard
-  ctx.fillStyle = '#8b8178';
+  ctx.fillStyle = '#8c8988';
   ctx.fillRect(px, wallY + wallH - 12, pw, 12);
   ctx.fillStyle = '#514039';
   ctx.fillRect(px, wallY + wallH - 3, pw, 3);
@@ -731,11 +731,11 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
 
   // Blue rooftop water tanks on cafe/mart/kos/warung (classic Jakarta skyline detail!)
   if (b.style === 'cafe' || b.style === 'mart' || b.style === 'kos') {
-    ctx.fillStyle = '#1b2636';
+    ctx.fillStyle = '#293746';
     ctx.fillRect(px + pw - 36, py + 4, 16, 18);
-    ctx.fillStyle = '#3876c2';
+    ctx.fillStyle = '#637a91';
     ctx.fillRect(px + pw - 34, py + 6, 12, 14);
-    ctx.fillStyle = '#72b6f5';
+    ctx.fillStyle = '#a9bdca';
     ctx.fillRect(px + pw - 32, py + 7, 4, 10);
   }
 
@@ -758,7 +758,7 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     for (let ux = px + 20; ux < px + pw - 44; ux += 62) {
       ctx.fillStyle = '#514039';
       ctx.fillRect(ux, wallY + 12, 24, 38);
-      ctx.fillStyle = '#8c5a37';
+      ctx.fillStyle = '#a06c47';
       ctx.fillRect(ux + 3, wallY + 15, 18, 34);
       ctx.fillStyle = '#ffe082';
       ctx.fillRect(ux + 28, wallY + 16, 5, 7);
@@ -803,7 +803,7 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     }
   } else if (b.style === 'cafe') {
     // Cozy Coffee Time wood facade with glowing panoramic window & pendant lights
-    ctx.fillStyle = '#5c3b28';
+    ctx.fillStyle = '#6e4532';
     ctx.fillRect(px + 6, wallY + 4, pw - 12, wallH - 16);
     ctx.fillStyle = '#3b2a25';
     ctx.fillRect(px + 14, wallY + 24, pw - 28, wallH - 36);
@@ -819,15 +819,15 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     }
   } else if (b.style === 'warung') {
     // Open-front Indonesian Warung Nasi with glass lauk showcase & wooden stools!
-    ctx.fillStyle = '#3b2820';
+    ctx.fillStyle = '#3b2a25';
     ctx.fillRect(px + 12, wallY + 22, pw - 24, wallH - 34);
     ctx.fillStyle = '#f4ebda';
     ctx.fillRect(px + 16, wallY + 26, pw - 32, wallH - 42);
     // Visible front lauk glass display & wooden stools
-    ctx.fillStyle = '#c2e4fa';
+    ctx.fillStyle = '#a9bdca';
     ctx.fillRect(px + 20, wallY + 46, pw - 60, 14);
     for (let sx = px + 24; sx < px + pw - 56; sx += 26) {
-      ctx.fillStyle = '#8c5a37';
+      ctx.fillStyle = '#a06c47';
       ctx.fillRect(sx, wallY + 64, 14, 10);
     }
   } else {
@@ -851,7 +851,7 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     const dy = b.door.y * TILE;
     ctx.fillStyle = '#3b2a25';
     ctx.fillRect(dx - 3, dy - 14, 38, 46);
-    ctx.fillStyle = '#4f3222';
+    ctx.fillStyle = '#6e4532';
     ctx.fillRect(dx - 1, dy - 12, 34, 44);
     ctx.fillStyle = b.style === 'office' || b.style === 'mall' || b.style === 'mart' ? '#92daf7' : '#804d30';
     ctx.fillRect(dx + 2, dy - 8, 28, 38);
