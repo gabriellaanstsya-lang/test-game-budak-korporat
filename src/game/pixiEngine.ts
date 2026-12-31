@@ -159,11 +159,18 @@ const INTERIOR_BACKDROPS: Record<string, BackdropConfig> = {
   kantor_technova: { ...BG_OFFICE, tint: 0xe2f4f7 },
   coworking_kota: { ...BG_OFFICE, tint: 0xf7eee3 },
   kantor_properti: { ...BG_OFFICE, tint: 0xf5efe6 },
-  bank_pusat: { ...BG_OFFICE, tint: 0xe3eef7 },
+  // Bank, gym and clinic must not inherit a generic office scene.
+  bank_pusat: undefined as unknown as BackdropConfig,
 
   // Clinic, Gym, Cinema Lobby & Theater Auditorium
-  klinik: { ...BG_OFFICE, tint: 0xdff5f5 },
-  gym: { ...BG_OFFICE, tint: 0xffe8de },
+  klinik: {
+    url: '/src/assets/images/interior_klinik_1798724060928.jpg',
+    x: 16,
+    y: 10,
+    w: 1168,
+    h: 872
+  },
+  gym: undefined as unknown as BackdropConfig,
   bioskop: {
     url: '/src/assets/images/interior_bioskop_lobby_1798728591741.jpg',
     x: 34,
@@ -180,14 +187,26 @@ const INTERIOR_BACKDROPS: Record<string, BackdropConfig> = {
   },
 
   // Homes, Apartment Lobby & Suite, Hotel Lobby & Deluxe Suite
-  rumah_pribadi: BG_RESIDENCE,
-  apartemen: { ...BG_OFFICE, tint: 0xf7ede0 },
+  rumah_pribadi: {
+    url: '/src/assets/images/interior_rumah_pribadi_1798724061374.jpg',
+    x: 16,
+    y: 10,
+    w: 1168,
+    h: 872
+  },
+  apartemen: BG_RESIDENCE,
   kamar_apartemen: { ...BG_RESIDENCE, tint: 0xfaf7f2 },
-  hotel_sudirman: { ...BG_OFFICE, tint: 0xfaefd9 },
+  hotel_sudirman: undefined as unknown as BackdropConfig,
   kamar_hotel: { ...BG_RESIDENCE, tint: 0xfff2db },
 
   // Traditional Joglo, Family Kitchen/Bedroom, village, mountain tea & lodges
-  rumah_keluarga: BG_JOGLO,
+  rumah_keluarga: {
+    url: '/src/assets/images/interior_rumah_keluarga_1798724061027.jpg',
+    x: 16,
+    y: 10,
+    w: 1168,
+    h: 872
+  },
   dapur_keluarga: {
     url: '/src/assets/images/interior_dapur_keluarga_1798728596365.jpg',
     x: 32,
@@ -214,9 +233,10 @@ const INTERIOR_BACKDROPS: Record<string, BackdropConfig> = {
 
   // Bookstores, library, florist, art gallery
   toko_buku: BG_LIBRARY,
-  perpustakaan: { ...BG_LIBRARY, tint: 0xf0e9df },
-  toko_bunga: { ...BG_LIBRARY, tint: 0xf2f7eb },
-  galeri: { ...BG_LIBRARY, tint: 0xf4f0ea }
+  perpustakaan: BG_LIBRARY,
+  // Florist and art gallery use their own procedural layouts until dedicated art exists.
+  toko_bunga: undefined as unknown as BackdropConfig,
+  galeri: undefined as unknown as BackdropConfig
 };
 
 interface ActorNode {
