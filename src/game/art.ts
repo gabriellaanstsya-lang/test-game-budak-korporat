@@ -376,7 +376,7 @@ class PixelArtCache {
       }
       if (v === 1) {
         this.px(ctx, 18, 16, 5, 5, '#c7e8ff');
-        this.px(ctx, 48, 46, 5, 5, '#ffd166');
+        this.px(ctx, 48, 46, 5, 5, '#ddae52');
       }
       this.tiles['mountain_grass_' + v] = c;
     }
@@ -521,8 +521,8 @@ class PixelArtCache {
       }
       this.px(ctx, 2, 0, 5, 64, '#472a17');
       this.px(ctx, 57, 0, 5, 64, '#472a17');
-      this.px(ctx, 2, 8, 7, 10, '#ffd166');
-      this.px(ctx, 55, 8, 7, 10, '#ffd166');
+      this.px(ctx, 2, 8, 7, 10, '#ddae52');
+      this.px(ctx, 55, 8, 7, 10, '#ddae52');
       this.tiles['wooden_bridge'] = c;
     }
 
@@ -558,7 +558,7 @@ class PixelArtCache {
   }
 
   private buildVehicles() {
-    const OL = '#40332f';
+    const OL = '#3b2a25';
     // 1. 112x56 Navy & Gold Double-Decker Bus (matching reference sheet)
     {
       const { c, ctx } = this.makeCanvas(112, 56);
@@ -762,7 +762,7 @@ class PixelArtCache {
         }
         // Roof diamond pantograph on cars 0 & 1
         if (i < 2) {
-          this.px(ctx, ox + 46, 3, 24, 2, '#40332f');
+          this.px(ctx, ox + 46, 3, 24, 2, '#3b2a25');
           this.px(ctx, ox + 51, 5, 14, 2, '#595254');
           this.px(ctx, ox + 48, 7, 4, 7, '#4a4345');
           this.px(ctx, ox + 64, 7, 4, 7, '#4a4345');
@@ -818,7 +818,7 @@ class PixelArtCache {
       w: number,
       h: number,
       fill: string,
-      outline = '#40332f'
+      outline = '#3b2a25'
     ) => {
       this.px(ctx, x, y, w, h, outline);
       this.px(ctx, x + 1, y + 1, w - 2, h - 2, fill);
@@ -919,7 +919,7 @@ class PixelArtCache {
       box(ctx, 32, 3, 26, 15, '#c79b65', '#2b1e1a');
       this.px(ctx, 34, 9, 22, 2, '#9e7544');
       // Main tall oak wardrobe
-      box(ctx, 4, 16, 56, 60, '#8c5a37', '#251a18');
+      box(ctx, 4, 16, 56, 60, '#a06c47', '#251a18');
       this.px(ctx, 6, 18, 52, 3, '#ab734a');
       // Left & right doors
       box(ctx, 8, 22, 23, 50, '#9e6740', '#5c3820');
@@ -987,7 +987,7 @@ class PixelArtCache {
       // Pen cup & blue notebook (right)
       box(ctx, 45, 10, 6, 9, '#4c5466', '#1b1d24');
       this.px(ctx, 46, 7, 2, 4, '#e63946');
-      this.px(ctx, 49, 6, 2, 5, '#ffd166');
+      this.px(ctx, 49, 6, 2, 5, '#ddae52');
       box(ctx, 52, 12, 8, 10, '#365a99', '#192640');
       this.px(ctx, 54, 14, 4, 2, '#8cb2f0');
       this.props['desk_pc'] = c;
@@ -1070,7 +1070,7 @@ class PixelArtCache {
       box(ctx, 1, 1, 24, 26, '#2e313b', '#18181f');
       this.px(ctx, 4, 5, 18, 3, '#e8e4dc');
       this.px(ctx, 6, 11, 14, 3, '#e8e4dc');
-      this.px(ctx, 5, 17, 16, 3, '#ffd166');
+      this.px(ctx, 5, 17, 16, 3, '#ddae52');
       this.props['poster_quote'] = c;
     }
     {
@@ -1171,7 +1171,7 @@ class PixelArtCache {
       const { c, ctx } = this.makeCanvas(192, 56);
       this.px(ctx, 2, 50, 188, 6, 'rgba(0,0,0,0.22)');
       // Left wood counter with rice cooker & sauce bottles
-      box(ctx, 2, 14, 58, 38, '#8c5a37', '#241818');
+      box(ctx, 2, 14, 58, 38, '#a06c47', '#241818');
       this.px(ctx, 4, 16, 54, 4, '#ab7047');
       box(ctx, 8, 2, 22, 18, '#eceff4', '#262b33');
       this.px(ctx, 12, 4, 14, 3, '#ffffff');
@@ -1179,7 +1179,7 @@ class PixelArtCache {
       box(ctx, 36, 4, 6, 15, '#c93b3b', '#261414');
       box(ctx, 44, 5, 6, 14, '#408c4f', '#152918');
       // Right 6-pan glass display showcase + stacked white plates on top!
-      box(ctx, 62, 12, 128, 40, '#8c5a37', '#241818');
+      box(ctx, 62, 12, 128, 40, '#a06c47', '#241818');
       box(ctx, 66, 6, 120, 32, '#d5ecfa', '#3b4a59');
       this.px(ctx, 68, 8, 116, 3, '#eef8ff');
       const dishCols = ['#d9772b', '#e5a93c', '#52b788', '#8dc46e', '#c95f3b', '#e07a5f'];
@@ -1280,7 +1280,7 @@ class PixelArtCache {
       this.px(ctx, 3, 82, 54, 6, 'rgba(0,0,0,0.24)');
       box(ctx, 4, 4, 52, 80, '#46546b', '#1d222b');
       this.px(ctx, 7, 7, 46, 56, '#dce2eb');
-      const snackCols = ['#e63946', '#ffd166', '#2a9d8f', '#f4a261', '#5c7cfa', '#40c057'];
+      const snackCols = ['#e63946', '#ddae52', '#2a9d8f', '#f4a261', '#5c7cfa', '#40c057'];
       for (let row = 0; row < 4; row++) {
         const sy = 9 + row * 14;
         this.px(ctx, 7, sy + 11, 46, 2, '#7d8899');
@@ -1291,7 +1291,7 @@ class PixelArtCache {
       // Iconic blue bottom category placard
       box(ctx, 8, 65, 44, 15, '#1d4ea3', '#12264d');
       this.px(ctx, 14, 70, 32, 2, '#f8f9fa');
-      this.px(ctx, 18, 74, 24, 2, '#ffd166');
+      this.px(ctx, 18, 74, 24, 2, '#ddae52');
       this.props['shelf_mart'] = c;
     }
     {
@@ -1299,7 +1299,7 @@ class PixelArtCache {
       this.px(ctx, 2, 52, 124, 6, 'rgba(0,0,0,0.24)');
       // Blue & yellow Minimarket cashier counter
       box(ctx, 2, 14, 124, 40, '#1e50a2', '#14233d');
-      this.px(ctx, 4, 16, 120, 4, '#ffd166');
+      this.px(ctx, 4, 16, 120, 4, '#ddae52');
       box(ctx, 4, 10, 120, 8, '#dce2eb', '#2b3240');
       // POS Monitor + Candy Box + Snack Rack on counter
       box(ctx, 22, 0, 22, 16, '#232833', '#101218');
@@ -1321,7 +1321,7 @@ class PixelArtCache {
       this.px(ctx, 12, 11, 3, 2, '#9ee878');
       this.px(ctx, 8, 14, 3, 3, '#ff8fa3');
       this.px(ctx, 9, 13, 1, 1, '#ffd6e0');
-      this.px(ctx, 19, 11, 3, 3, '#ffd166');
+      this.px(ctx, 19, 11, 3, 3, '#ddae52');
       this.px(ctx, 14, 20, 3, 3, '#ffa8c2');
       this.px(ctx, 22, 19, 2, 2, '#fff5cc');
       this.props['bush'] = c;
@@ -1339,7 +1339,7 @@ class PixelArtCache {
         this.oval(ctx, fx, 10, 5, 4, '#47a340', 2);
         this.px(ctx, fx - 2, 8, 3, 2, '#78cf63');
       }
-      const blooms = ['#ff6b8b', '#ffd166', '#c0a3ff', '#fff7e6', '#ff922b'];
+      const blooms = ['#ff6b8b', '#ddae52', '#c0a3ff', '#fff7e6', '#ff922b'];
       for (let i = 0; i < 8; i++) {
         const bx = 8 + i * 6;
         const by = 6 + (i % 2) * 3;
@@ -1356,7 +1356,7 @@ class PixelArtCache {
       box(ctx, 3, 4, 30, 48, '#2d72b8', '#172536');
       this.px(ctx, 5, 6, 26, 4, '#549ce6');
       box(ctx, 6, 12, 18, 22, '#c8f0ff', '#1d3557');
-      const cans = ['#e63946', '#ffd166', '#52b788', '#4cc9f0'];
+      const cans = ['#e63946', '#ddae52', '#52b788', '#4cc9f0'];
       for (let r = 0; r < 3; r++) {
         for (let k = 0; k < 3; k++) {
           this.px(ctx, 8 + k * 5, 14 + r * 6, 4, 4, cans[(r + k) % 4]);
@@ -1373,7 +1373,7 @@ class PixelArtCache {
       const { c, ctx } = this.makeCanvas(36, 56);
       this.px(ctx, 3, 50, 30, 5, 'rgba(0,0,0,0.24)');
       box(ctx, 3, 4, 30, 48, '#1e4a7a', '#102033');
-      this.px(ctx, 5, 6, 26, 6, '#ffd166');
+      this.px(ctx, 5, 6, 26, 6, '#ddae52');
       box(ctx, 7, 15, 22, 14, '#73d8ff', '#13263d');
       this.px(ctx, 9, 17, 12, 3, '#ffffff');
       box(ctx, 7, 32, 12, 7, '#cfd8e3', '#232a36');
@@ -1387,7 +1387,7 @@ class PixelArtCache {
       this.px(ctx, 4, 38, 40, 5, 'rgba(0,0,0,0.2)');
       box(ctx, 8, 24, 5, 16, '#6e4529', '#241816');
       box(ctx, 35, 24, 5, 16, '#6e4529', '#241816');
-      box(ctx, 3, 5, 42, 24, '#8c5a37', '#241816');
+      box(ctx, 3, 5, 42, 24, '#a06c47', '#241816');
       box(ctx, 6, 8, 36, 18, '#c99c6b', '#4d311d');
       box(ctx, 2, 2, 44, 5, '#593622', '#241816');
       box(ctx, 8, 10, 9, 10, '#fff4cc', '#6b5e36');
@@ -1473,7 +1473,7 @@ class PixelArtCache {
       box(ctx, 4, 18, 56, 26, '#e9ecef', '#2e3440');
       this.px(ctx, 6, 20, 52, 4, '#ffffff');
       box(ctx, 10, 6, 18, 14, '#bde4f7', '#354d5c');
-      this.px(ctx, 15, 10, 8, 8, '#ffd166');
+      this.px(ctx, 15, 10, 8, 8, '#ddae52');
       box(ctx, 36, 6, 18, 14, '#bde4f7', '#354d5c');
       this.px(ctx, 41, 10, 8, 8, '#f783ac');
       this.props['mall_display'] = c;
@@ -1582,8 +1582,8 @@ class PixelArtCache {
     // 34. Hanging Kitchen Spice Shelf & Pans (96x36)
     {
       const { c, ctx } = this.makeCanvas(96, 36);
-      box(ctx, 4, 10, 52, 4, '#8c5a37', '#241816');
-      const jars = ['#e63946', '#ffd166', '#40c057', '#e09f3e', '#4dabf7'];
+      box(ctx, 4, 10, 52, 4, '#a06c47', '#241816');
+      const jars = ['#e63946', '#ddae52', '#40c057', '#e09f3e', '#4dabf7'];
       for (let i = 0; i < 5; i++) {
         box(ctx, 8 + i * 9, 2, 7, 9, jars[i], '#241816');
       }
@@ -1609,7 +1609,7 @@ class PixelArtCache {
     {
       const { c, ctx } = this.makeCanvas(36, 52);
       this.px(ctx, 3, 46, 30, 5, 'rgba(0,0,0,0.2)');
-      box(ctx, 4, 22, 28, 26, '#8c5a37', '#241816');
+      box(ctx, 4, 22, 28, 26, '#a06c47', '#241816');
       this.px(ctx, 6, 24, 24, 4, '#ab7047');
       // Water gallon & 3 glasses
       box(ctx, 11, 4, 14, 18, '#468bd1', '#183354');
@@ -1647,7 +1647,7 @@ class PixelArtCache {
       box(ctx, 3, 4, 52, 38, '#2b6cb0', '#162840');
       box(ctx, 6, 7, 46, 16, '#bfe8ff', '#2b4d6e');
       this.px(ctx, 9, 10, 14, 10, '#f783ac');
-      this.px(ctx, 26, 10, 14, 10, '#ffd166');
+      this.px(ctx, 26, 10, 14, 10, '#ddae52');
       // Ice cream cone icon on front
       this.px(ctx, 25, 27, 8, 6, '#fff3bf');
       this.px(ctx, 27, 33, 4, 6, '#d99152');
@@ -1666,7 +1666,7 @@ class PixelArtCache {
     {
       const { c, ctx } = this.makeCanvas(112, 34);
       box(ctx, 2, 2, 108, 30, '#1d56b0', '#112647');
-      this.px(ctx, 4, 26, 104, 4, '#ffd166');
+      this.px(ctx, 4, 26, 104, 4, '#ddae52');
       this.px(ctx, 4, 3, 104, 2, '#d93838');
       box(ctx, 12, 9, 16, 13, '#ffffff', '#102445');
       ctx.fillStyle = '#ffffff';
@@ -1703,7 +1703,7 @@ class PixelArtCache {
     {
       const { c, ctx } = this.makeCanvas(28, 36);
       this.px(ctx, 4, 30, 20, 5, 'rgba(0,0,0,0.22)');
-      box(ctx, 4, 4, 20, 28, '#8c5a37', '#241816');
+      box(ctx, 4, 4, 20, 28, '#a06c47', '#241816');
       box(ctx, 7, 7, 14, 20, '#2b303a', '#16181f');
       this.px(ctx, 10, 12, 8, 6, '#ffe082');
       this.px(ctx, 9, 21, 10, 2, '#d8e2dc');
@@ -1724,7 +1724,7 @@ class PixelArtCache {
       // Striped rainbow umbrella canopy
       this.px(ctx, 27, 8, 2, 16, '#495057');
       box(ctx, 4, 2, 48, 10, '#e63946', '#241616');
-      this.px(ctx, 12, 3, 8, 8, '#ffd166');
+      this.px(ctx, 12, 3, 8, 8, '#ddae52');
       this.px(ctx, 28, 3, 8, 8, '#4cc9f0');
       this.px(ctx, 44, 3, 6, 8, '#52b788');
       this.props['kaki_lima_cart'] = c;
@@ -1801,10 +1801,10 @@ class PixelArtCache {
       this.px(ctx, 6, 40, 36, 6, 'rgba(0,0,0,0.2)');
       box(ctx, 26, 24, 16, 18, '#f1f5f9', '#2b3a4a');
       this.px(ctx, 28, 26, 12, 5, '#72b6f5');
-      this.px(ctx, 18, 14, 3, 28, '#8c5a37');
+      this.px(ctx, 18, 14, 3, 28, '#a06c47');
       box(ctx, 4, 4, 32, 14, '#e63946', '#291518');
       this.px(ctx, 11, 5, 8, 12, '#ffffff');
-      this.px(ctx, 26, 5, 8, 12, '#ffd166');
+      this.px(ctx, 26, 5, 8, 12, '#ddae52');
       this.props['beach_umbrella'] = c;
     }
 
@@ -1866,7 +1866,7 @@ class PixelArtCache {
       this.px(ctx, 4, 30, 24, 4, 'rgba(0,0,0,0.22)');
       this.px(ctx, 14, 14, 4, 18, '#6e4529');
       box(ctx, 4, 2, 24, 15, '#2b6cb0', '#13243b');
-      this.px(ctx, 8, 6, 16, 6, '#ffd166');
+      this.px(ctx, 8, 6, 16, 6, '#ddae52');
       box(ctx, 20, 22, 10, 8, '#e63946', '#261414');
       this.props['fishing_spot'] = c;
     }
@@ -1888,11 +1888,11 @@ class PixelArtCache {
       this.px(ctx, 6, 40, 24, 4, 'rgba(0,0,0,0.2)');
       this.px(ctx, 10, 14, 3, 28, '#6e4529');
       this.px(ctx, 23, 14, 3, 28, '#6e4529');
-      this.px(ctx, 16, 4, 4, 34, '#8c5a37');
+      this.px(ctx, 16, 4, 4, 34, '#a06c47');
       box(ctx, 6, 8, 24, 20, '#f5efe6', '#241816');
       this.px(ctx, 9, 11, 18, 7, '#ff9e6d');
       this.px(ctx, 9, 18, 18, 7, '#4d7ea8');
-      this.px(ctx, 15, 14, 6, 4, '#ffd166');
+      this.px(ctx, 15, 14, 6, 4, '#ddae52');
       this.props['easel_art'] = c;
     }
 
@@ -1914,7 +1914,7 @@ class PixelArtCache {
       this.px(ctx, 7, 25, 30, 12, '#d1e9f6');
       this.px(ctx, 10, 12, 6, 7, '#e63946');
       this.px(ctx, 19, 12, 6, 7, '#2ec4b6');
-      this.px(ctx, 28, 12, 6, 7, '#ffd166');
+      this.px(ctx, 28, 12, 6, 7, '#ddae52');
       this.px(ctx, 12, 28, 8, 7, '#38bdf8');
       this.px(ctx, 24, 28, 8, 7, '#52b788');
       this.props['medical_shelf'] = c;
@@ -1949,10 +1949,10 @@ class PixelArtCache {
     {
       const { c, ctx } = this.makeCanvas(64, 52);
       this.px(ctx, 4, 46, 56, 5, 'rgba(0,0,0,0.22)');
-      box(ctx, 4, 18, 56, 30, '#8c5a37', '#261812');
+      box(ctx, 4, 18, 56, 30, '#a06c47', '#261812');
       this.px(ctx, 8, 22, 48, 8, '#ab7249');
       this.px(ctx, 8, 34, 48, 8, '#ab7249');
-      const blooms = ['#ff5c8a', '#ffd166', '#9b5de5', '#ff7b54', '#52b788'];
+      const blooms = ['#ff5c8a', '#ddae52', '#9b5de5', '#ff7b54', '#52b788'];
       for (let i = 0; i < 5; i++) {
         const bx = 9 + i * 10;
         box(ctx, bx, 12, 8, 10, '#6e4529', '#241610');
@@ -1998,7 +1998,7 @@ class PixelArtCache {
       box(ctx, 18, 22, 28, 24, '#1b1417', '#100b0d');
       this.px(ctx, 21, 36, 22, 6, '#6e4226');
       this.px(ctx, 23, 27, 18, 11, '#f77f00');
-      this.px(ctx, 27, 24, 10, 12, '#ffd166');
+      this.px(ctx, 27, 24, 10, 12, '#ddae52');
       this.props['fireplace_hearth'] = c;
     }
 
@@ -2021,7 +2021,7 @@ class PixelArtCache {
       this.px(ctx, 8, 16, 52, 12, '#343a40');
       this.px(ctx, 12, 18, 44, 6, '#f94144');
       this.px(ctx, 15, 17, 12, 4, '#f8f9fa');
-      this.px(ctx, 33, 17, 12, 4, '#ffd166');
+      this.px(ctx, 33, 17, 12, 4, '#ddae52');
       this.px(ctx, 48, 17, 10, 4, '#f4a261');
       this.props['seafood_grill'] = c;
     }
@@ -2034,7 +2034,7 @@ class PixelArtCache {
       this.px(ctx, 8, 16, 48, 9, '#cfa77e');
       box(ctx, 12, 8, 10, 10, '#40a347', '#1b471e');
       box(ctx, 26, 8, 10, 10, '#52b788', '#1b471e');
-      box(ctx, 42, 6, 10, 12, '#ffd166', '#4a3512');
+      box(ctx, 42, 6, 10, 12, '#ddae52', '#4a3512');
       this.props['coconut_bar'] = c;
     }
 
@@ -2045,7 +2045,7 @@ class PixelArtCache {
       box(ctx, 6, 9, 20, 34, '#7d2f24', '#26110e');
       this.px(ctx, 9, 13, 14, 26, '#d99a4a');
       this.px(ctx, 12, 17, 8, 18, '#542018');
-      this.px(ctx, 14, 21, 4, 10, '#ffd166');
+      this.px(ctx, 14, 21, 4, 10, '#ddae52');
       this.props['batik_banner'] = c;
     }
 
@@ -2097,8 +2097,8 @@ class PixelArtCache {
       box(ctx, 8, 6, 56, 10, '#3a8c85', '#1d4744');
       box(ctx, 8, 16, 26, 13, '#48a8a0', '#1d4744');
       box(ctx, 38, 16, 26, 13, '#48a8a0', '#1d4744');
-      this.px(ctx, 11, 18, 7, 6, '#ffd166');
-      this.px(ctx, 54, 18, 7, 6, '#ffd166');
+      this.px(ctx, 11, 18, 7, 6, '#ddae52');
+      this.px(ctx, 54, 18, 7, 6, '#ddae52');
       this.props['sofa_modern'] = c;
     }
 
@@ -2135,10 +2135,10 @@ class PixelArtCache {
     {
       const { c, ctx } = this.makeCanvas(64, 48);
       this.px(ctx, 4, 42, 56, 5, 'rgba(0,0,0,0.22)');
-      box(ctx, 6, 32, 52, 12, '#8c5a37', '#241816');
+      box(ctx, 6, 32, 52, 12, '#a06c47', '#241816');
       box(ctx, 12, 4, 10, 32, '#4cc9f0', '#142d42');
       this.px(ctx, 14, 10, 6, 12, '#ffffff');
-      box(ctx, 27, 2, 10, 34, '#ffd166', '#4a3512');
+      box(ctx, 27, 2, 10, 34, '#ddae52', '#4a3512');
       this.px(ctx, 29, 12, 6, 10, '#f77f00');
       box(ctx, 42, 5, 10, 31, '#f72585', '#3d1029');
       this.props['surfboard_rack'] = c;
@@ -2174,7 +2174,7 @@ class PixelArtCache {
       box(ctx, 4, 18, 72, 30, '#9c633b', '#261816');
       this.px(ctx, 8, 20, 64, 12, '#d4a373');
       box(ctx, 10, 12, 16, 12, '#e63946', '#2b1414');
-      box(ctx, 32, 12, 16, 12, '#ffd166', '#4a3812');
+      box(ctx, 32, 12, 16, 12, '#ddae52', '#4a3812');
       box(ctx, 54, 12, 16, 12, '#52b788', '#153b26');
       this.props['market_stall_village'] = c;
     }
@@ -2299,7 +2299,7 @@ class PixelArtCache {
   }
 
   private buildBuildings() {
-    const OUT = '#40332f';
+    const OUT = '#3b2a25';
 
     const box = (
       ctx: CanvasRenderingContext2D,
@@ -2705,9 +2705,9 @@ class PixelArtCache {
       // Rooftop AC + Flower boxes + Upper doors
       acCondenser(ctx, 574, 150);
       for (const ux of [52, 248]) {
-        box(ctx, ux, 134, 62, 94, '#8c5a37', '#261814');
+        box(ctx, ux, 134, 62, 94, '#a06c47', '#261814');
         this.px(ctx, ux + 8, 144, 46, 34, '#6b4226');
-        this.px(ctx, ux + 48, 184, 6, 10, '#ffd166');
+        this.px(ctx, ux + 48, 184, 6, 10, '#ddae52');
         box(ctx, ux + 70, 146, 14, 18, '#ffda79', '#2b1b16');
       }
       glassWindow(ctx, 434, 144, 126, 72, '#ffd875', '#473026');
@@ -2731,13 +2731,13 @@ class PixelArtCache {
       awning(ctx, 36, 326, 196, 34, '#365891', '#547dc2');
       box(ctx, 290, 342, 64, 154, '#5c4b46', '#21191d');
       box(ctx, 300, 354, 44, 136, '#7d5034', '#241816');
-      this.px(ctx, 334, 420, 6, 10, '#ffd166');
+      this.px(ctx, 334, 420, 6, 10, '#ddae52');
       glassWindow(ctx, 434, 348, 136, 78, '#ffe082', '#422c24');
       // Flower boxes beneath lower window + stone plinth
       box(ctx, 438, 426, 128, 22, '#7a4b2c', '#241612');
       this.px(ctx, 444, 414, 116, 14, '#468f42');
       this.px(ctx, 456, 416, 8, 8, '#ff758f');
-      this.px(ctx, 496, 415, 8, 8, '#ffd166');
+      this.px(ctx, 496, 415, 8, 8, '#ddae52');
       this.px(ctx, 536, 417, 8, 8, '#ff758f');
       this.px(ctx, 18, H - 28, W - 36, 20, '#857871');
       this.buildings['kos'] = c;
@@ -2748,13 +2748,13 @@ class PixelArtCache {
       const W = 640;
       const H = 448;
       const { c, ctx } = this.makeCanvas(W, H);
-      box(ctx, 16, 98, W - 32, H - 106, '#7a523c', '#40332f');
+      box(ctx, 16, 98, W - 32, H - 106, '#7a523c', '#3b2a25');
       for (let wy = 114; wy < H - 18; wy += 20) {
         this.px(ctx, 20, wy, W - 40, 2, 'rgba(58,40,34,0.22)');
       }
       slopedRoof(ctx, 6, 8, W - 12, 96, '#5c4942', '#7a645a', '#40322d');
       // Cozy wooden fascia signboard with glowing coffee icon
-      box(ctx, 64, 68, W - 128, 78, '#5a3b2c', '#40332f');
+      box(ctx, 64, 68, W - 128, 78, '#5a3b2c', '#3b2a25');
       this.px(ctx, 72, 76, W - 144, 62, '#6d4735');
       // Pixel coffee cup icon
       this.px(ctx, 104, 102, 30, 22, '#f7e6c4');
@@ -2769,13 +2769,13 @@ class PixelArtCache {
       // Striped warm terracotta-cream scalloped awning
       awning(ctx, 26, 152, W - 52, 26, '#9c5238', '#f5e8d3');
       // Huge warm glowing transparent shopfront windows revealing cozy cafe interior
-      box(ctx, 32, 184, W - 64, 212, '#4a3228', '#40332f');
+      box(ctx, 32, 184, W - 64, 212, '#4a3228', '#3b2a25');
       this.px(ctx, 44, 194, W - 88, 192, '#5c4334');
       this.px(ctx, 44, 294, W - 88, 92, '#d1b088');
       this.px(ctx, 44, 194, W - 88, 98, '#ead0ab');
       // Glowing warm pendant lamps + round cafe tables inside
       for (const lx of [126, 232, 408, 514]) {
-        this.px(ctx, lx, 194, 3, 24, '#40332f');
+        this.px(ctx, lx, 194, 3, 24, '#3b2a25');
         this.px(ctx, lx - 9, 218, 22, 12, '#ffeb9e');
         this.oval(ctx, lx + 2, 250, 46, 36, 'rgba(255, 222, 138, 0.36)', 4);
       }
@@ -2792,14 +2792,14 @@ class PixelArtCache {
       this.px(ctx, 212, 192, 10, 196, '#4a3228');
       this.px(ctx, 418, 192, 10, 196, '#4a3228');
       // Central glass wood double door
-      box(ctx, 284, 236, 72, 178, '#4a3228', '#40332f');
+      box(ctx, 284, 236, 72, 178, '#4a3228', '#3b2a25');
       this.px(ctx, 294, 246, 24, 158, '#f0d5a3');
       this.px(ctx, 322, 246, 24, 158, '#f0d5a3');
-      this.px(ctx, 316, 318, 4, 16, '#ffd166');
-      this.px(ctx, 324, 318, 4, 16, '#ffd166');
+      this.px(ctx, 316, 318, 4, 16, '#ddae52');
+      this.px(ctx, 324, 318, 4, 16, '#ddae52');
       // Wooden window planter boxes flanking the doorway
       for (const px of [44, 150, 428, 520]) {
-        box(ctx, px, 386, 78, 30, '#855336', '#40332f');
+        box(ctx, px, 386, 78, 30, '#855336', '#3b2a25');
         this.oval(ctx, px + 22, 380, 18, 10, '#5a944d', 2);
         this.oval(ctx, px + 42, 377, 20, 12, '#6ba65c', 2);
         this.oval(ctx, px + 60, 381, 16, 9, '#4c8040', 2);
@@ -2874,7 +2874,7 @@ class PixelArtCache {
       for (let lx = 66; lx < 316; lx += 52) {
         this.px(ctx, lx, 276, 40, 26, laukCols[(lx / 52) % 5]);
       }
-      box(ctx, 44, 322, W - 88, 50, '#8c5a37', OUT);
+      box(ctx, 44, 322, W - 88, 50, '#a06c47', OUT);
       for (const sx of [96, 186, 320, 410]) {
         box(ctx, sx, 384, 36, 26, '#7a4b2c', OUT);
         this.px(ctx, sx + 4, 388, 28, 8, '#ab7249');
@@ -3052,10 +3052,10 @@ class PixelArtCache {
       const W = 512;
       const H = 384;
       const { c, ctx } = this.makeCanvas(W, H);
-      box(ctx, 18, 102, W - 36, H - 112, '#f5ebdf', '#40332f');
+      box(ctx, 18, 102, W - 36, H - 112, '#f5ebdf', '#3b2a25');
       this.speckle(ctx, 24, 108, W - 48, H - 124, '#e8d8c5', 4, 4, 5);
       slopedRoof(ctx, 8, 12, W - 16, 94, '#b85c6e', '#d6788a', '#8c3f4e');
-      box(ctx, 36, 114, W - 72, 42, '#d47488', '#40332f');
+      box(ctx, 36, 114, W - 72, 42, '#d47488', '#3b2a25');
       ctx.fillStyle = '#fffaf5';
       ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
@@ -3074,17 +3074,17 @@ class PixelArtCache {
       glassWindow(ctx, 48, 200, 140, 92, '#ffe9c2', '#704b3c');
       glassWindow(ctx, W - 188, 200, 140, 92, '#ffe9c2', '#704b3c');
       // Lush flower bucket displays outside
-      const fCols = ['#ff7a99', '#ffd166', '#b88ae6', '#ffa07a', '#fff0b3'];
+      const fCols = ['#ff7a99', '#ddae52', '#b88ae6', '#ffa07a', '#fff0b3'];
       for (let fx = 42; fx < W - 68; fx += 44) {
         if (fx > W / 2 - 58 && fx < W / 2 + 22) continue;
-        box(ctx, fx, 294, 34, 48, '#87573b', '#40332f');
+        box(ctx, fx, 294, 34, 48, '#87573b', '#3b2a25');
         this.oval(ctx, fx + 17, 290, 16, 12, '#5a944d', 2);
         this.px(ctx, fx + 8, 282, 9, 9, fCols[(fx / 44) % 5]);
         this.px(ctx, fx + 20, 284, 8, 8, fCols[(fx / 44 + 2) % 5]);
       }
-      box(ctx, W / 2 - 44, 218, 88, 146, '#6e4938', '#40332f');
+      box(ctx, W / 2 - 44, 218, 88, 146, '#6e4938', '#3b2a25');
       this.px(ctx, W / 2 - 36, 226, 72, 130, '#f5d9a8');
-      this.px(ctx, W / 2 + 20, 288, 6, 10, '#ffd166');
+      this.px(ctx, W / 2 + 20, 288, 6, 10, '#ddae52');
       box(ctx, W / 2 - 32, 354, 64, 14, '#b88a5a', OUT);
       wallSconce(ctx, 44, 190);
       wallSconce(ctx, W - 58, 190);
@@ -3250,7 +3250,7 @@ class PixelArtCache {
       const { c, ctx } = this.makeCanvas(W, H);
       box(ctx, 18, 60, W - 36, H - 68, '#b5563d', '#241412');
       box(ctx, 12, 12, W - 24, 54, '#2b2d42', '#141521');
-      this.px(ctx, 24, 24, W - 48, 16, '#ffd166');
+      this.px(ctx, 24, 24, W - 48, 16, '#ddae52');
       ctx.fillStyle = '#1b1d29';
       ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
@@ -3347,7 +3347,7 @@ class PixelArtCache {
       box(ctx, 20, 118, W - 40, H - 128, '#cbd5e1', '#212936');
       slopedRoof(ctx, 10, 24, W - 20, 96, '#475569', '#64748b', '#2b3647');
       this.oval(ctx, W / 2, 46, 54, 34, '#334155', 2);
-      this.px(ctx, W / 2 - 6, 14, 12, 28, '#ffd166');
+      this.px(ctx, W / 2 - 6, 14, 12, 28, '#ddae52');
       signPlaque(ctx, 74, 128, W - 148, 42, '#364457', OUT, '#e6c98e');
       ctx.fillStyle = '#fae09e';
       ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
@@ -3504,7 +3504,7 @@ class PixelArtCache {
       box(ctx, 16, 78, W - 32, H - 88, '#e2e8f0', '#1e293b');
       box(ctx, 8, 14, W - 16, 68, '#1c2d4a', '#0f172a');
       this.px(ctx, 22, 68, W - 44, 8, '#f4b41b');
-      ctx.fillStyle = '#ffd166';
+      ctx.fillStyle = '#ddae52';
       ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('BANK SENTRAL M-CUAN', W / 2, 54);
@@ -3525,14 +3525,14 @@ class PixelArtCache {
       const { c, ctx } = this.makeCanvas(W, H);
       box(ctx, 16, 74, W - 32, H - 84, '#241b35', '#100b1a');
       box(ctx, 10, 12, W - 20, 68, '#4c1d95', '#1e1b4b');
-      this.px(ctx, 22, 64, W - 44, 8, '#ffd166');
+      this.px(ctx, 22, 64, W - 44, 8, '#ddae52');
       ctx.fillStyle = '#ffe08a';
       ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('MEGAPLEX CINEMA', W / 2, 50);
       // Illuminated Movie Poster Lightboxes
       for (const mx of [58, 194, W - 294, W - 158]) {
-        box(ctx, mx, 118, 102, 148, '#ffd166', '#1e1b4b');
+        box(ctx, mx, 118, 102, 148, '#ddae52', '#1e1b4b');
         this.px(ctx, mx + 8, 126, 86, 132, mx % 4 === 0 ? '#e63946' : '#38bdf8');
       }
       awning(ctx, W / 2 - 126, 232, 252, 24, '#b8423b', '#f2d98d');
@@ -3546,7 +3546,7 @@ class PixelArtCache {
       const H = 640;
       const { c, ctx } = this.makeCanvas(W, H);
       box(ctx, 16, 16, W - 32, 60, '#2d2638', '#15111c');
-      this.px(ctx, 32, 58, W - 64, 10, '#ffd166');
+      this.px(ctx, 32, 58, W - 64, 10, '#ddae52');
       ctx.fillStyle = '#ffe5a3';
       ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
@@ -3601,10 +3601,10 @@ class PixelArtCache {
       const { c, ctx } = this.makeCanvas(W, H);
       box(ctx, 18, 120, W - 36, H - 130, '#f3ebd8', '#241c14');
       slopedRoof(ctx, 12, 34, W - 24, 90, '#2b7a5b', '#3ca37b', '#1b4d3a');
-      this.oval(ctx, W / 2, 28, 34, 24, '#ffd166', 2);
+      this.oval(ctx, W / 2, 28, 34, 24, '#ddae52', 2);
       glassWindow(ctx, 42, 164, 72, 86, '#f5d998', '#4d3528', true);
       glassWindow(ctx, W - 114, 164, 72, 86, '#f5d998', '#4d3528', true);
-      doorUnit(ctx, W / 2 - 40, 224, 80, 148, '#8c5a37', '#4a3226', '#f2d9a2');
+      doorUnit(ctx, W / 2 - 40, 224, 80, 148, '#a06c47', '#4a3226', '#f2d9a2');
       this.buildings['surau'] = c;
     }
 
@@ -3613,26 +3613,26 @@ class PixelArtCache {
       const W = 512;
       const H = 448;
       const { c, ctx } = this.makeCanvas(W, H);
-      box(ctx, 18, 108, W - 36, H - 118, '#f5e8d2', '#40332f');
+      box(ctx, 18, 108, W - 36, H - 118, '#f5e8d2', '#3b2a25');
       this.speckle(ctx, 24, 114, W - 48, H - 130, '#e8d5b8', 4, 4, 5);
       slopedRoof(ctx, 8, 12, W - 16, 98, '#b84238', '#d45a50', '#872a22');
       // Iconic Warung Madura Red-Yellow-White Signboard
-      box(ctx, 34, 102, W - 68, 60, '#c4312d', '#40332f');
+      box(ctx, 34, 102, W - 68, 60, '#c4312d', '#3b2a25');
       box(ctx, 42, 110, W - 84, 44, '#fff7e6', '#e0a836');
       ctx.fillStyle = '#c4312d';
       ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('WARUNG MADURA', W / 2, 134);
-      ctx.fillStyle = '#40332f';
+      ctx.fillStyle = '#3b2a25';
       ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('BUKA 24 JAM • PULSA • E-MONEY • BENSIN', W / 2, 149);
       // Striped red-cream awning
       awning(ctx, 28, 166, W - 56, 22, '#c4312d', '#fff3d6');
       // Bright open shopfront filled with snacks, drinks cooler & hanging coffee sachets
-      box(ctx, 36, 192, W - 72, 196, '#5a3b2c', '#40332f');
+      box(ctx, 36, 192, W - 72, 196, '#5a3b2c', '#3b2a25');
       this.px(ctx, 44, 200, W - 88, 180, '#f5dfb8');
       // Left noodle & snack shelves
-      const sCols = ['#e63946', '#ffd166', '#2a9d8f', '#f4a261', '#4ea8de'];
+      const sCols = ['#e63946', '#ddae52', '#2a9d8f', '#f4a261', '#4ea8de'];
       for (let sy = 216; sy < 308; sy += 24) {
         this.px(ctx, 56, sy, 136, 4, '#6e452e');
         for (let sx = 60; sx < 184; sx += 20) {
@@ -3640,7 +3640,7 @@ class PixelArtCache {
         }
       }
       // Chilled drinks glass fridge on right
-      box(ctx, 344, 212, 92, 142, '#3c5470', '#40332f');
+      box(ctx, 344, 212, 92, 142, '#3c5470', '#3b2a25');
       this.px(ctx, 352, 220, 76, 126, '#bfe8ff');
       for (let ry = 232; ry < 332; ry += 24) {
         this.px(ctx, 356, ry + 14, 68, 3, '#7294b8');
@@ -3650,14 +3650,14 @@ class PixelArtCache {
       }
       // Hanging glowing bulbs + front wooden counter + Pertamini bottle rack
       for (const lx of [120, 256, 390]) {
-        this.px(ctx, lx, 200, 3, 18, '#40332f');
+        this.px(ctx, lx, 200, 3, 18, '#3b2a25');
         this.px(ctx, lx - 5, 218, 13, 8, '#ffeb9e');
         this.oval(ctx, lx + 1, 232, 34, 24, 'rgba(255,232,145,0.34)', 3);
       }
-      box(ctx, 52, 314, 198, 62, '#8c5a37', '#40332f');
+      box(ctx, 52, 314, 198, 62, '#a06c47', '#3b2a25');
       this.px(ctx, 56, 318, 190, 12, '#b87f4f');
       // Pertamini glass fuel bottles rack right side
-      box(ctx, 270, 326, 62, 52, '#734a2d', '#40332f');
+      box(ctx, 270, 326, 62, 52, '#734a2d', '#3b2a25');
       for (let fx = 276; fx < 326; fx += 12) {
         this.px(ctx, fx, 310, 8, 16, '#87c4eb');
         this.px(ctx, fx + 1, 316, 6, 10, '#f2c14e');
@@ -3687,7 +3687,7 @@ class PixelArtCache {
       const W = bCanvas.width;
       const H = bCanvas.height;
 
-      // 1) Color harmony pass: convert harsh blacks to warm espresso (#40332f) & gently calm hyper-saturated tones
+      // 1) Color harmony pass: convert harsh blacks to warm espresso (#3b2a25) & gently calm hyper-saturated tones
       const img = bCtx.getImageData(0, 0, W, H);
       const d = img.data;
       for (let i = 0; i < d.length; i += 4) {
@@ -4013,9 +4013,9 @@ class PixelArtCache {
           p(18, 21 + bob, 1, 5, '#f2ede4');
           p(12, 26 + bob, 8, 3, topDk);
         } else if (outfitStyle === 'batik') {
-          p(11, 23 + bob, 2, 2, '#ffd166');
-          p(19, 23 + bob, 2, 2, '#ffd166');
-          p(15, 25 + bob, 2, 2, '#ffd166');
+          p(11, 23 + bob, 2, 2, '#ddae52');
+          p(19, 23 + bob, 2, 2, '#ddae52');
+          p(15, 25 + bob, 2, 2, '#ddae52');
           p(12, 27 + bob, 2, 1, '#e09f3e');
           p(18, 27 + bob, 2, 1, '#e09f3e');
         } else if (outfitStyle === 'doctor') {
