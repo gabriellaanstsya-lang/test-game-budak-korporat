@@ -248,7 +248,7 @@ export class PixiGameEngine {
 
   // Dynamic reusable pools
   private actorNodes = new Map<string, ActorNode>();
-  private vehicleSprites = new Map<number, { sprite: Sprite; headlight: Sprite; taillight: Sprite }>();
+  private vehicleSprites = new Map<number, { sprite: Sprite; headlight: Sprite; taillight: Sprite; shadow: Sprite }>();
   private treeSprites: { sprite: Sprite; baseX: number; baseY: number; baseRot: number }[] = [];
   private buildingShadows: { g: Graphics; w: number; h: number }[] = [];
   private beaconDots: { g: Graphics; x: number; y: number; phase: number }[] = [];
@@ -401,9 +401,9 @@ export class PixiGameEngine {
       c.height = 32;
       const ctx = c.getContext('2d')!;
       const g = ctx.createRadialGradient(32, 16, 4, 32, 16, 28);
-      g.addColorStop(0, 'rgba(10, 8, 16, 0.45)');
-      g.addColorStop(0.7, 'rgba(10, 8, 16, 0.2)');
-      g.addColorStop(1, 'rgba(10, 8, 16, 0)');
+      g.addColorStop(0, 'rgba(58, 40, 34, 0.55)');
+      g.addColorStop(0.7, 'rgba(58, 40, 34, 0.26)');
+      g.addColorStop(1, 'rgba(58, 40, 34, 0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 64, 32);
       this.shadowTex = Texture.from(c);
@@ -450,6 +450,7 @@ export class PixiGameEngine {
     }
     this.actorNodes.clear();
     for (const v of this.vehicleSprites.values()) {
+      v.shadow.destroy();
       v.sprite.destroy();
       v.headlight.destroy();
       v.taillight.destroy();
@@ -1754,14 +1755,14 @@ export class PixiGameEngine {
         fontFamily: '"Plus Jakarta Sans", sans-serif',
         fontSize: 10.5,
         fontWeight: '800',
-        fill: '#ffffff'
+        fill: '#f7f2ea'
       })
     });
     t.resolution = 2;
     t.anchor.set(0.5);
     const w = Math.ceil(t.width) + 14;
     const h = 18;
-    bg.roundRect(-w / 2, -h / 2, w, h, 8).fill({ color: 0x241e1c, alpha: 0.86 }).stroke({ width: 1, color: borderColor, alpha: 0.65 });
+    bg.roundRect(-w / 2, -h / 2, w, h, 8).fill({ color: 0x161820, alpha: 0.82 }).stroke({ width: 1, color: borderColor, alpha: 0.8 });
     c.addChild(bg, t);
     return c;
   }
@@ -2123,9 +2124,13 @@ export class PixiGameEngine {
           tl.width = 46;
           tl.height = 30;
           tl.tint = 0xff3b52;
-          this.entityLayer.addChild(sp);
+          const sh = new Sprite(this.shadowTex || Texture.EMPTY);
+          sh.anchor.set(0.5);
+          sh.width = vCanvas.width * 1.1;
+          sh.height = 16;
+          this.entityLayer.addChild(sh, sp);
           this.lightLayer.addChild(hl, tl);
-          entry = { sprite: sp, headlight: hl, taillight: tl };
+          entry = { sprite: sp, headlight: hl, taillight: tl, shadow: sh };
           this.vehicleSprites.set(idx, entry);
         }
         if (entry && vCanvas) {
@@ -2133,6 +2138,9 @@ export class PixiGameEngine {
           entry.sprite.y = v.laneY;
           entry.sprite.scale.x = v.dir < 0 ? -1 : 1;
           entry.sprite.zIndex = v.laneY + 34;
+          entry.shadow.x = entry.sprite.x;
+          entry.shadow.y = v.laneY + vCanvas.height - 3;
+          entry.shadow.zIndex = v.laneY + 33;
 
           entry.headlight.visible = isNight || isDusk;
           entry.headlight.x = v.dir > 0 ? v.x + vCanvas.width + 24 : v.x - 24;

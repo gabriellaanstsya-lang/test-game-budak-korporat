@@ -266,7 +266,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
   const xpPct = Math.min(100, Math.round((state.player.xp / Math.max(1, state.player.xpNext)) * 100));
 
   const glassCard =
-    'rounded-[12px] border border-[#d6c29d]/38 bg-[#241e1c]/82 shadow-[0_8px_24px_rgba(12,8,7,0.42)] backdrop-blur-[6px]';
+    'rounded-[12px] border border-[#e8c987]/45 bg-[#161820]/78 shadow-[0_8px_24px_rgba(12,8,7,0.42)] backdrop-blur-[6px]';
 
   return (
     <>

@@ -63,7 +63,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
               AUDIO.resume();
               onLoadSave();
             }}
-            className="flex cursor-pointer items-center justify-between rounded-md border-2 border-[#7b89ad] bg-[#2a334a]/95 px-4 py-2.5 text-left text-sm font-bold text-[#f4f7ff] shadow-[0_4px_0_#141926] transition hover:border-[#ffd166] hover:bg-[#3a4766] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
+            className="flex cursor-pointer items-center justify-between rounded-md border border-[#e8c987]/70 bg-[#161820]/78 backdrop-blur-sm px-4 py-2.5 text-left text-sm font-bold text-[#f4f7ff] shadow-[0_4px_0_#141926] transition hover:border-[#ffd166] hover:bg-[#262934]/90 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <span>📂 Lanjutkan Save</span>
             <span className="text-[11px] font-semibold text-[#9be0d6]">
@@ -79,7 +79,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
                 AUDIO.sfx('click');
                 setModal('settings');
               }}
-              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md border-2 border-[#6a7696] bg-[#232a3d]/95 px-3 py-2 text-xs font-bold text-[#e6ecf8] shadow-[0_3px_0_#121622] transition hover:border-[#ffd166] hover:bg-[#323c57] active:translate-y-0.5"
+              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#e8c987]/50 bg-[#161820]/78 backdrop-blur-sm px-3 py-2 text-xs font-bold text-[#e6ecf8] shadow-[0_3px_0_#121622] transition hover:border-[#ffd166] hover:bg-[#262934]/90 active:translate-y-0.5"
             >
               <span>⚙️ Pengaturan</span>
             </button>
@@ -91,7 +91,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
                 AUDIO.sfx('click');
                 setModal('credits');
               }}
-              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md border-2 border-[#6a7696] bg-[#232a3d]/95 px-3 py-2 text-xs font-bold text-[#e6ecf8] shadow-[0_3px_0_#121622] transition hover:border-[#ffd166] hover:bg-[#323c57] active:translate-y-0.5"
+              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#e8c987]/50 bg-[#161820]/78 backdrop-blur-sm px-3 py-2 text-xs font-bold text-[#e6ecf8] shadow-[0_3px_0_#121622] transition hover:border-[#ffd166] hover:bg-[#262934]/90 active:translate-y-0.5"
             >
               <span>📖 Kisah</span>
             </button>
