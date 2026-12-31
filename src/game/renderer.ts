@@ -158,10 +158,12 @@ function drawPillLabel(
   const x = Math.round(cx - w / 2);
   const y = Math.round(cy - h);
 
-  ctx.fillStyle = 'rgba(18, 13, 20, 0.92)';
+  ctx.fillStyle = 'rgba(39, 33, 31, 0.88)';
   ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = 'rgba(235, 222, 199, 0.08)';
+  ctx.fillRect(x + 2, y + 2, Math.max(0, w - 4), 3);
   ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 1.5;
+  ctx.lineWidth = 1;
   ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   ctx.fillStyle = textColor;
   ctx.textAlign = 'center';
@@ -426,7 +428,13 @@ export function renderGameFrame(
 
   ctx.restore();
 
-  // 6. Day/Night & Rain Atmosphere Overlay
+  // 6. Shared visual-bible material finish and day/night atmosphere.
+  // A restrained warm/slate glaze unifies procedural tiles, buildings, vehicles and actors.
+  ctx.save();
+  ctx.globalCompositeOperation = 'soft-light';
+  ctx.fillStyle = map.outdoor ? 'rgba(205, 185, 151, 0.055)' : 'rgba(207, 198, 181, 0.045)';
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  ctx.restore();
   if (map.outdoor) {
     let tint: string | null = null;
     if (state.timeMin < 360) tint = 'rgba(14, 18, 42, 0.45)';
@@ -605,6 +613,13 @@ function drawAmbientActor(
   frame: number,
   tSec: number
 ) {
+  // Small oval contact shadow anchors every ambient actor to the ground plane.
+  ctx.save();
+  ctx.fillStyle = 'rgba(38, 31, 29, 0.24)';
+  ctx.beginPath();
+  ctx.ellipse(Math.round(x + 16), Math.round(y + 29), 10, 3, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
   drawCharacter(ctx, amb.spec, x, y, dir, frame, amb.pose);
   drawPillLabel(
     ctx,
@@ -662,9 +677,11 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
   const wallY = py + roofH;
   const wallH = ph - roofH;
 
-  // Soft ground drop shadow
-  ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  ctx.fillRect(px + 6, py + ph, pw - 4, 10);
+  // Layered pixel-art ground shadow with a soft contact edge.
+  ctx.fillStyle = 'rgba(34, 28, 29, 0.16)';
+  ctx.fillRect(px + 3, py + ph + 5, pw + 2, 7);
+  ctx.fillStyle = 'rgba(34, 28, 29, 0.25)';
+  ctx.fillRect(px + 7, py + ph, pw - 8, 5);
 
   // Dark crisp outer building outline
   ctx.fillStyle = '#241b1e';
