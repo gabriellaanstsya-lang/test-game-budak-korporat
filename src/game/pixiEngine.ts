@@ -1903,14 +1903,16 @@ export class PixiGameEngine {
       shadow.anchor.set(0.5);
       shadow.x = (CHARACTER_FOOT.left + CHARACTER_FOOT.right) / 2;
       shadow.y = CHARACTER_FOOT.bottom;
-      shadow.width = 23;
-      shadow.height = 10;
+      shadow.width = 30;
+      shadow.height = 13;
       shadow.alpha = 0.54;
 
       const frames = this.getCharFrames(spec);
       const sprite = new Sprite(frames[0][0]);
-      sprite.width = 24;
-      sprite.height = 36;
+      sprite.width = 40;
+      sprite.height = 60;
+      sprite.x = -4;
+      sprite.y = -24;
       container.addChild(shadow, sprite);
 
       node = { container, shadow, sprite };
