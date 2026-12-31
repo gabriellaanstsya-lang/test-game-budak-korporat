@@ -45,6 +45,20 @@ export const CHARACTER_FOOT = {
   sortOffset: 30
 } as const;
 
+/** Shared ground-contact bounds for collision and depth sorting. */
+export function getCharacterFootBounds(x: number, y: number) {
+  return {
+    left: x + CHARACTER_FOOT.left,
+    right: x + CHARACTER_FOOT.right,
+    top: y + CHARACTER_FOOT.top,
+    bottom: y + CHARACTER_FOOT.bottom
+  };
+}
+
+export function getCharacterDepth(y: number): number {
+  return y + CHARACTER_FOOT.sortOffset;
+}
+
 export const LABEL_STYLE = {
   npc: { fill: '#f8f2e6', background: 0x241e1c, border: VISUAL_PALETTE.gold },
   romance: { fill: '#ffe28a', background: 0x2e1e24, border: 0xe88b9c },

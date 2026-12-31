@@ -12,7 +12,7 @@ import {
 import { ART } from './art';
 import { NPCS, TILE, VIEW_H, VIEW_W } from './data';
 import { MAPS } from './maps';
-import { CHARACTER_FOOT } from './visualBible';
+import { CHARACTER_FOOT, getCharacterDepth } from './visualBible';
 import {
   FLOOR_OR_WALL_PROP_TYPES,
   findNearestInteractable,
@@ -1875,7 +1875,7 @@ export class PixiGameEngine {
     }
     node.container.x = Math.round(x);
     node.container.y = Math.round(y);
-    node.container.zIndex = Math.round(y + CHARACTER_FOOT.sortOffset);
+    node.container.zIndex = Math.round(getCharacterDepth(y));
   }
 
   renderFrame(
