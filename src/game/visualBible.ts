@@ -74,7 +74,7 @@ export const VEHICLE_VARIANTS = [
 ] as const;
 
 export const CHARACTER_FOOT = {
-  left: 11, right: 29, top: 50, bottom: 60, sortOffset: 60
+  left: 8, right: 24, top: 28, bottom: 36, sortOffset: 36
 } as const;
 
 /** Ground-only bounds keep sprite art from colliding with world geometry. */
