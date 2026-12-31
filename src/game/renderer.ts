@@ -146,7 +146,7 @@ function drawPillLabel(
   cx: number,
   cy: number,
   textColor = '#fff7e6',
-  borderColor = '#ffd166',
+  borderColor = '#ddae52',
   font = '700 11px "Plus Jakarta Sans", sans-serif'
 ) {
   ctx.save();
@@ -419,8 +419,8 @@ export function renderGameFrame(
         `[SPACE] ${near.label}`,
         near.x,
         near.y - 12 + floatY,
-        '#ffd166',
-        '#ffd166',
+        '#ddae52',
+        '#ddae52',
         '700 11.5px "Plus Jakarta Sans", sans-serif'
       );
     }
@@ -513,9 +513,9 @@ function drawInteriorRoomShell(ctx: CanvasRenderingContext2D, map: GameMap) {
   if (map.id === 'minimarket') {
     ctx.fillStyle = '#1e50a2';
     ctx.fillRect(TILE, 8, mw - TILE * 2, 6);
-    ctx.fillStyle = '#ffd166';
+    ctx.fillStyle = '#ddae52';
     ctx.fillRect(TILE, 14, mw - TILE * 2, 4);
-    ctx.fillStyle = '#d93838';
+    ctx.fillStyle = '#b85a49';
     ctx.fillRect(TILE, 18, mw - TILE * 2, 2);
   }
 
@@ -687,40 +687,40 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
       b.name,
       px + pw / 2,
       py + 8,
-      '#fff3d1',
-      '#d9b36c',
+      '#f4ebda',
+      '#ddae52',
       '800 10.5px "Plus Jakarta Sans", sans-serif'
     );
     return;
   }
 
   // Layered pixel-art ground shadow with a soft contact edge.
-  ctx.fillStyle = 'rgba(34, 28, 29, 0.16)';
+  ctx.fillStyle = 'rgba(46, 42, 64, 0.16)';
   ctx.fillRect(px + 3, py + ph + 5, pw + 2, 7);
-  ctx.fillStyle = 'rgba(34, 28, 29, 0.25)';
+  ctx.fillStyle = 'rgba(46, 42, 64, 0.25)';
   ctx.fillRect(px + 7, py + ph, pw - 8, 5);
 
   // Dark crisp outer building outline
-  ctx.fillStyle = '#241b1e';
+  ctx.fillStyle = '#3b2a25';
   ctx.fillRect(px - 2, wallY - 2, pw + 4, wallH + 4);
 
   // Main Facade Wall
   ctx.fillStyle = b.wall;
   ctx.fillRect(px, wallY, pw, wallH);
   if (b.style !== 'office' && b.style !== 'mall') {
-    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillStyle = 'rgba(59,42,37,0.07)';
     for (let sy = wallY + 8; sy < wallY + wallH - 12; sy += 8) {
       ctx.fillRect(px, sy, pw, 2);
     }
   }
   // Stone foundation baseboard
-  ctx.fillStyle = '#756862';
+  ctx.fillStyle = '#8b8178';
   ctx.fillRect(px, wallY + wallH - 12, pw, 12);
-  ctx.fillStyle = '#574c47';
+  ctx.fillStyle = '#514039';
   ctx.fillRect(px, wallY + wallH - 3, pw, 3);
 
   // Roof with dark outline + rooftop water tanks / AC units
-  ctx.fillStyle = '#241b1e';
+  ctx.fillStyle = '#3b2a25';
   ctx.fillRect(px - 6, py - 2, pw + 12, roofH + 4);
   ctx.fillStyle = b.roof;
   ctx.fillRect(px - 4, py, pw + 8, roofH);
@@ -756,34 +756,34 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     const midY = wallY + Math.floor(wallH * 0.48);
     // Upper floor warm balcony doors + windows
     for (let ux = px + 20; ux < px + pw - 44; ux += 62) {
-      ctx.fillStyle = '#3b2419';
+      ctx.fillStyle = '#514039';
       ctx.fillRect(ux, wallY + 12, 24, 38);
       ctx.fillStyle = '#8c5a37';
       ctx.fillRect(ux + 3, wallY + 15, 18, 34);
       ctx.fillStyle = '#ffe082';
       ctx.fillRect(ux + 28, wallY + 16, 5, 7);
       // Room window
-      ctx.fillStyle = '#3b2419';
+      ctx.fillStyle = '#514039';
       ctx.fillRect(ux + 36, wallY + 18, 22, 20);
       ctx.fillStyle = '#ffd269';
       ctx.fillRect(ux + 39, wallY + 21, 16, 14);
     }
     // Concrete balcony slab + railing bars
-    ctx.fillStyle = '#8a7e78';
+    ctx.fillStyle = '#9b9188';
     ctx.fillRect(px - 2, midY, pw + 4, 10);
-    ctx.fillStyle = '#2d2424';
+    ctx.fillStyle = '#514039';
     ctx.fillRect(px, midY - 12, pw, 3);
     for (let rx = px + 6; rx < px + pw - 6; rx += 12) {
       ctx.fillRect(rx, midY - 11, 2, 12);
     }
     // Lower porch warm awning
-    ctx.fillStyle = '#385d96';
+    ctx.fillStyle = '#637a91';
     ctx.fillRect(px + 8, midY + 14, pw - 16, 12);
   } else if (b.style === 'mart') {
     // Iconic MiniMart red/yellow/blue horizontal fascia & glowing glass storefront!
-    ctx.fillStyle = '#1d56b0';
+    ctx.fillStyle = '#637a91';
     ctx.fillRect(px + 4, wallY + 6, pw - 8, 24);
-    ctx.fillStyle = '#ffd166';
+    ctx.fillStyle = '#ddae52';
     ctx.fillRect(px + 4, wallY + 24, pw - 8, 5);
     ctx.fillStyle = '#d93838';
     ctx.fillRect(px + 4, wallY + 4, pw - 8, 3);
@@ -796,18 +796,18 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     for (let sx = px + 24; sx < px + pw - 36; sx += 26) {
       ctx.fillStyle = '#4e6782';
       ctx.fillRect(sx, wallY + 46, 18, 22);
-      ctx.fillStyle = '#e63946';
+      ctx.fillStyle = '#d9826a';
       ctx.fillRect(sx + 2, wallY + 48, 6, 6);
-      ctx.fillStyle = '#ffd166';
+      ctx.fillStyle = '#ddae52';
       ctx.fillRect(sx + 10, wallY + 48, 6, 6);
     }
   } else if (b.style === 'cafe') {
     // Cozy Coffee Time wood facade with glowing panoramic window & pendant lights
     ctx.fillStyle = '#5c3b28';
     ctx.fillRect(px + 6, wallY + 4, pw - 12, wallH - 16);
-    ctx.fillStyle = '#241816';
+    ctx.fillStyle = '#3b2a25';
     ctx.fillRect(px + 14, wallY + 24, pw - 28, wallH - 36);
-    ctx.fillStyle = '#f2b863';
+    ctx.fillStyle = '#e2b879';
     ctx.fillRect(px + 18, wallY + 28, pw - 36, wallH - 44);
     // Glowing hanging pendant bulbs visible through glass!
     for (let lx = px + 36; lx < px + pw - 36; lx += 44) {
@@ -821,7 +821,7 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     // Open-front Indonesian Warung Nasi with glass lauk showcase & wooden stools!
     ctx.fillStyle = '#3b2820';
     ctx.fillRect(px + 12, wallY + 22, pw - 24, wallH - 34);
-    ctx.fillStyle = '#ffe6b8';
+    ctx.fillStyle = '#f4ebda';
     ctx.fillRect(px + 16, wallY + 26, pw - 32, wallH - 42);
     // Visible front lauk glass display & wooden stools
     ctx.fillStyle = '#c2e4fa';
@@ -832,13 +832,13 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     }
   } else {
     // Standard cozy building shingles & flowerbox windows
-    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.fillStyle = 'rgba(59,42,37,0.18)';
     for (let ry = py + 14; ry < py + roofH - 10; ry += 14) {
       ctx.fillRect(px - 2, ry, pw + 4, 3);
     }
     for (let wx = px + 22; wx < px + pw - 42; wx += 58) {
       if (b.door && Math.abs(wx - b.door.x * TILE) < 36) continue;
-      ctx.fillStyle = '#3b2419';
+      ctx.fillStyle = '#514039';
       ctx.fillRect(wx - 2, wallY + 18, 34, 30);
       ctx.fillStyle = isNight ? '#ffd269' : '#95d4f0';
       ctx.fillRect(wx + 2, wallY + 22, 26, 22);
@@ -849,13 +849,13 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
   if (b.door) {
     const dx = b.door.x * TILE;
     const dy = b.door.y * TILE;
-    ctx.fillStyle = '#241816';
+    ctx.fillStyle = '#3b2a25';
     ctx.fillRect(dx - 3, dy - 14, 38, 46);
     ctx.fillStyle = '#4f3222';
     ctx.fillRect(dx - 1, dy - 12, 34, 44);
     ctx.fillStyle = b.style === 'office' || b.style === 'mall' || b.style === 'mart' ? '#92daf7' : '#804d30';
     ctx.fillRect(dx + 2, dy - 8, 28, 38);
-    ctx.fillStyle = '#ffd166';
+    ctx.fillStyle = '#ddae52';
     ctx.fillRect(dx + 24, dy + 12, 4, 4);
     ctx.fillStyle = '#b5ab9e';
     ctx.fillRect(dx, dy + 29, 32, 4);
@@ -866,8 +866,8 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
     b.name,
     px + pw / 2,
     wallY + 5,
-    '#fff3d1',
-    '#ffd166',
+    '#f4ebda',
+    '#ddae52',
     '800 10.5px "Plus Jakarta Sans", sans-serif'
   );
 }
@@ -1038,11 +1038,11 @@ function drawProp(
     }
   } else if (p.type === 'wall_window') {
     const skyCol = isNight ? '#1b2645' : timeMin >= 1020 ? '#eb8c5b' : '#8ed6f5';
-    ctx.fillStyle = '#3b2419';
+    ctx.fillStyle = '#514039';
     ctx.fillRect(x + 4, y + 10, pw - 8, 38);
     ctx.fillStyle = skyCol;
     ctx.fillRect(x + 8, y + 14, pw - 16, 30);
-    ctx.fillStyle = '#3b2419';
+    ctx.fillStyle = '#514039';
     ctx.fillRect(x + pw / 2 - 2, y + 14, 4, 30);
     ctx.fillRect(x + 8, y + 28, pw - 16, 3);
   } else if (p.type === 'wall_poster') {
@@ -1055,7 +1055,7 @@ function drawProp(
     ctx.beginPath();
     ctx.arc(x + 16, y + 22, 10, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#3b2419';
+    ctx.strokeStyle = '#514039';
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fillStyle = '#1d1c24';
@@ -1073,10 +1073,10 @@ function drawProp(
   } else if (p.type === 'menu_board') {
     ctx.fillStyle = '#221c24';
     ctx.fillRect(x + 4, y + 10, pw - 8, 22);
-    ctx.strokeStyle = '#ffd166';
+    ctx.strokeStyle = '#ddae52';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(x + 4.5, y + 10.5, pw - 9, 21);
-    ctx.fillStyle = '#ffd166';
+    ctx.fillStyle = '#ddae52';
     ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(p.label || 'MENU', x + pw / 2, y + 24);
@@ -1097,7 +1097,7 @@ function drawProp(
     ctx.fillRect(x + 2, y + 14, pw - 4, 38);
     ctx.fillStyle = '#a8dadc';
     ctx.fillRect(x + 6, y + 18, pw - 12, 30);
-    const cols = ['#e63946', '#f4a261', '#2a9d8f', '#ffd166', '#457b9d'];
+    const cols = ['#e63946', '#f4a261', '#2a9d8f', '#ddae52', '#457b9d'];
     for (let cx = x + 10; cx < x + pw - 16; cx += 12) {
       ctx.fillStyle = cols[Math.floor(cx / 12) % cols.length];
       ctx.fillRect(cx, y + 22, 8, 10);
@@ -1132,7 +1132,7 @@ function drawProp(
     ctx.fillRect(x + pw - 13, y, 7, 28);
     ctx.fillStyle = '#263242';
     ctx.fillRect(x + 14, y + 2, 32, 22);
-    ctx.fillStyle = '#ffd166';
+    ctx.fillStyle = '#ddae52';
     ctx.fillRect(x + 18, y + 6, 24, 10);
     ctx.fillStyle = '#dde6e1';
     ctx.fillRect(x + 8, y + 26, pw - 16, 5);
@@ -1186,7 +1186,7 @@ function drawProp(
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
     ctx.fillRect(x + 10 + steamOff, y - 22, 4, 6);
     ctx.fillRect(x + 22 - steamOff, y - 26, 4, 6);
-    drawPillLabel(ctx, p.label || 'Kuliner', x + 16, y - 16, '#fff3d1', '#f4a261');
+    drawPillLabel(ctx, p.label || 'Kuliner', x + 16, y - 16, '#f4ebda', '#f4a261');
   } else if (p.type === 'pantry_coffee') {
     ctx.fillStyle = '#6b4528';
     ctx.fillRect(x, y + 4, pw, ph - 4);
@@ -1259,7 +1259,7 @@ function renderTransitCutscene(ctx: CanvasRenderingContext2D, sc: TransitScene) 
     const bx = (((i * 140 - sc.timer * 220) % 1200) + 1200) % 1200 - 160;
     const bh = 120 + (i % 4) * 56;
     ctx.fillRect(bx, 360 - bh, 96, bh);
-    ctx.fillStyle = '#ffd166';
+    ctx.fillStyle = '#ddae52';
     ctx.fillRect(bx + 18, 360 - bh + 20, 12, 12);
     ctx.fillRect(bx + 46, 360 - bh + 44, 12, 12);
     ctx.fillStyle = '#253552';
@@ -1293,10 +1293,10 @@ function renderTransitCutscene(ctx: CanvasRenderingContext2D, sc: TransitScene) 
 
   ctx.fillStyle = 'rgba(18, 14, 22, 0.9)';
   ctx.fillRect(180, 40, 600, 84);
-  ctx.strokeStyle = '#ffd166';
+  ctx.strokeStyle = '#ddae52';
   ctx.lineWidth = 2;
   ctx.strokeRect(181, 41, 598, 82);
-  ctx.fillStyle = '#ffd166';
+  ctx.fillStyle = '#ddae52';
   ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(`Dalam Perjalanan (${sc.modeLabel})`, VIEW_W / 2, 74);
@@ -1336,7 +1336,7 @@ export function renderMinimap(mc: HTMLCanvasElement, state: GameState, map: Game
   for (const b of map.buildings) {
     mctx.fillStyle = b.roof;
     mctx.fillRect(b.x * sx, b.y * sy, b.w * sx, b.h * sy);
-    mctx.strokeStyle = '#ffd166';
+    mctx.strokeStyle = '#ddae52';
     mctx.lineWidth = 0.8;
     mctx.strokeRect(b.x * sx, b.y * sy, b.w * sx, b.h * sy);
   }
@@ -1442,6 +1442,6 @@ export function renderMinimap(mc: HTMLCanvasElement, state: GameState, map: Game
   const py = (state.player.y / TILE) * sy;
   mctx.fillStyle = '#140f17';
   mctx.fillRect(px - 2.5, py - 2.5, 7, 7);
-  mctx.fillStyle = '#ffd166';
+  mctx.fillStyle = '#ddae52';
   mctx.fillRect(px - 1.5, py - 1.5, 5, 5);
 }
