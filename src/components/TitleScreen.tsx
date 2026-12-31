@@ -30,79 +30,55 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#211a1a]/82 via-[#24202a]/28 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0b0812]/90 via-[#0b0812]/40 to-transparent" />
 
-      {/* Left Foreground RPG Main Menu Column (Positioned below built-in top-left artwork logo) */}
-      <div className="relative z-10 flex h-full w-full flex-col justify-end p-5 sm:max-w-[430px] sm:p-8 lg:pb-10">
-        <div className="mb-3 rounded-xl border border-[#d9bd83]/55 bg-[#292725]/76 px-3.5 py-2.5 shadow-[0_12px_32px_rgba(8,7,12,0.38)] backdrop-blur-md">
-          <div className="text-[11px] font-bold tracking-[0.18em] text-[#ffd166] uppercase">
-            Simulasi Hidup &amp; Karier Jakarta
+      {/* Editorial title panel: metropolitan life, warm brass and dark glass. */}
+      <div className="relative z-10 flex h-full w-full items-end p-4 sm:p-7 lg:p-10">
+        <div className="w-full max-w-[440px] rounded-[22px] border border-[#e7c887]/65 bg-[#1e2230]/88 p-4 shadow-[0_24px_70px_rgba(8,7,12,.58),inset_0_1px_rgba(255,255,255,.09)] backdrop-blur-xl sm:p-6">
+          <div className="mb-4 flex items-center gap-2">
+            <span className="h-px w-8 bg-[#ddae52]" />
+            <span className="text-[10px] font-black tracking-[.28em] text-[#f2cf83] uppercase">A metropolitan life story</span>
+            <span className="h-px flex-1 bg-gradient-to-r from-[#ddae52]/70 to-transparent" />
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-[#efe4d4]">
-            Kerja, berkarier, jalin asmara di kota metropolitan, liburan ke alam, hingga pulang ke Desa Mekar Sari.
+          <div className="mb-1 text-[clamp(27px,4.4vw,48px)] font-black leading-[.96] tracking-[-.055em] text-[#fff4df] [text-shadow:0_3px_0_#59402f,0_8px_24px_rgba(0,0,0,.45)]">
+            BUDAK <span className="text-[#f0c36e]">KORPORAT</span>
+          </div>
+          <div className="mb-4 text-[11px] font-extrabold tracking-[.3em] text-[#d8c4a2] uppercase">Indonesian Urban Life</div>
+          <p className="max-w-[370px] text-xs leading-relaxed text-[#e8dfd0] sm:text-[13px]">
+            Dari kamar kos sederhana hingga gedung perkantoran Jakarta. Bangun karier, rawat hubungan, kelola hidup, dan temukan ceritamu sendiri.
           </p>
-        </div>
-
-        {/* Classic Vertical RPG Menu Buttons */}
-        <div className="flex w-full max-w-[320px] flex-col gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              AUDIO.resume();
-              AUDIO.sfx('click');
-              setModal('new');
-            }}
-            className="flex cursor-pointer items-center justify-between rounded-md border-2 border-[#ffe08a] bg-[#f0b429] px-4 py-2.5 text-left text-sm font-black text-[#26160c] shadow-[0_4px_0_#7d4b12] transition hover:bg-[#ffd166] active:translate-y-0.5"
-          >
-            <span>▶ Mulai Hidup Baru</span>
-            <span className="text-[11px] font-extrabold opacity-80">BARU</span>
-          </button>
-
-          <button
-            type="button"
-            disabled={!hasSave}
-            onClick={() => {
-              AUDIO.resume();
-              onLoadSave();
-            }}
-            className="flex cursor-pointer items-center justify-between rounded-md border border-[#e8c987]/70 bg-[#161820]/78 backdrop-blur-sm px-4 py-2.5 text-left text-sm font-bold text-[#f4f7ff] shadow-[0_4px_0_#141926] transition hover:border-[#ffd166] hover:bg-[#262934]/90 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <span>📂 Lanjutkan Save</span>
-            <span className="text-[11px] font-semibold text-[#9be0d6]">
-              {hasSave ? 'SIAP' : 'KOSONG'}
-            </span>
-          </button>
-
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                AUDIO.resume();
-                AUDIO.sfx('click');
-                setModal('settings');
-              }}
-              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#e8c987]/50 bg-[#161820]/78 backdrop-blur-sm px-3 py-2 text-xs font-bold text-[#e6ecf8] shadow-[0_3px_0_#121622] transition hover:border-[#ffd166] hover:bg-[#262934]/90 active:translate-y-0.5"
-            >
-              <span>⚙️ Pengaturan</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                AUDIO.resume();
-                AUDIO.sfx('click');
-                setModal('credits');
-              }}
-              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#e8c987]/50 bg-[#161820]/78 backdrop-blur-sm px-3 py-2 text-xs font-bold text-[#e6ecf8] shadow-[0_3px_0_#121622] transition hover:border-[#ffd166] hover:bg-[#262934]/90 active:translate-y-0.5"
-            >
-              <span>📖 Kisah</span>
-            </button>
+          <div className="my-4 grid grid-cols-3 gap-2 border-y border-white/10 py-3">
+            {[
+              { value: '01', label: 'KARIER' },
+              { value: '02', label: 'RELASI' },
+              { value: '03', label: 'KOTA' }
+            ].map((item) => (
+              <div key={item.label} className="border-l border-[#ddae52]/45 pl-2.5">
+                <div className="text-lg font-black leading-none text-[#f0c36e]">{item.value}</div>
+                <div className="mt-1 text-[9px] font-bold tracking-[.16em] text-[#c7bca9]">{item.label}</div>
+              </div>
+            ))}
           </div>
-        </div>
-
-        <div className="mt-3 text-[11px] font-medium text-[#e0d2c0]/90 drop-shadow">
-          <strong className="text-[#ffd166]">WASD / Panah</strong> gerak ·{' '}
-          <strong className="text-[#ffd166]">SPACE</strong> aksi ·{' '}
-          <strong className="text-[#ffd166]">M</strong> peta ·{' '}
-          <strong className="text-[#ffd166]">E</strong> ponsel
+          <div className="flex flex-col gap-2">
+            <button type="button" onClick={() => { AUDIO.resume(); AUDIO.sfx('click'); setModal('new'); }}
+              className="group flex min-h-11 cursor-pointer items-center justify-between rounded-xl border border-[#ffe5a1] bg-gradient-to-r from-[#f0bd5f] to-[#d99b3f] px-4 py-2.5 text-left text-sm font-black text-[#2a1c14] shadow-[0_4px_0_#805322,0_10px_22px_rgba(0,0,0,.2)] transition hover:brightness-110 active:translate-y-0.5 active:shadow-none">
+              <span>Mulai Hidup Baru</span><span className="text-lg transition-transform group-hover:translate-x-1">↗</span>
+            </button>
+            <button type="button" disabled={!hasSave} onClick={() => { AUDIO.resume(); onLoadSave(); }}
+              className="flex min-h-10 cursor-pointer items-center justify-between rounded-xl border border-[#d9c49a]/40 bg-[#111722]/70 px-4 py-2 text-left text-xs font-bold text-[#f5ead7] transition hover:border-[#f0c36e] hover:bg-[#283143]/90 disabled:cursor-not-allowed disabled:opacity-40">
+              <span>Lanjutkan Save</span><span className="text-[10px] tracking-wider text-[#a8cdb6]">{hasSave ? 'SAVE TERSEDIA' : 'BELUM ADA SAVE'}</span>
+            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => { AUDIO.resume(); AUDIO.sfx('click'); setModal('settings'); }}
+                className="min-h-9 cursor-pointer rounded-xl border border-white/15 bg-white/[.055] px-3 text-xs font-bold text-[#e9dfcf] transition hover:border-[#ddae52]/70 hover:bg-white/10">Pengaturan</button>
+              <button type="button" onClick={() => { AUDIO.resume(); AUDIO.sfx('click'); setModal('credits'); }}
+                className="min-h-9 cursor-pointer rounded-xl border border-white/15 bg-white/[.055] px-3 text-xs font-bold text-[#e9dfcf] transition hover:border-[#ddae52]/70 hover:bg-white/10">Kisah</button>
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] font-semibold text-[#bdb6aa]">
+            <span><b className="text-[#f0c36e]">WASD</b> bergerak</span>
+            <span><b className="text-[#f0c36e]">SPACE</b> interaksi</span>
+            <span><b className="text-[#f0c36e]">E</b> ponsel</span>
+            <span><b className="text-[#f0c36e]">M</b> peta</span>
+          </div>
         </div>
       </div>
 
