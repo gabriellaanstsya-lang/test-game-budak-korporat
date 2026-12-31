@@ -677,6 +677,23 @@ function drawBuilding(ctx: CanvasRenderingContext2D, b: BuildingDef, isNight: bo
   const wallY = py + roofH;
   const wallH = ph - roofH;
 
+  // Keep the Canvas fallback visually aligned with Pixi: use the authored HD facade sprite
+  // instead of the simplified emergency geometry whenever a matching building style exists.
+  const authoredFacade = ART.buildings[b.style];
+  if (authoredFacade) {
+    ctx.drawImage(authoredFacade, px, py, pw, ph);
+    drawPillLabel(
+      ctx,
+      b.name,
+      px + pw / 2,
+      py + 8,
+      '#fff3d1',
+      '#d9b36c',
+      '800 10.5px "Plus Jakarta Sans", sans-serif'
+    );
+    return;
+  }
+
   // Layered pixel-art ground shadow with a soft contact edge.
   ctx.fillStyle = 'rgba(34, 28, 29, 0.16)';
   ctx.fillRect(px + 3, py + ph + 5, pw + 2, 7);
