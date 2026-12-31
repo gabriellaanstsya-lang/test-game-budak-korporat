@@ -402,8 +402,8 @@ export class PixiGameEngine {
       c.height = 32;
       const ctx = c.getContext('2d')!;
       const g = ctx.createRadialGradient(32, 16, 4, 32, 16, 28);
-      g.addColorStop(0, 'rgba(58, 40, 34, 0.55)');
-      g.addColorStop(0.7, 'rgba(58, 40, 34, 0.26)');
+      g.addColorStop(0, 'rgba(46, 42, 64, 0.48)');
+      g.addColorStop(0.7, 'rgba(46, 42, 64, 0.22)');
       g.addColorStop(1, 'rgba(58, 40, 34, 0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 64, 32);
@@ -1824,19 +1824,26 @@ export class PixiGameEngine {
     const c = new Container();
     const bg = new Graphics();
     const t = new Text({
-      text,
+      text: text.toLocaleUpperCase('id-ID'),
       style: new TextStyle({
-        fontFamily: '"Plus Jakarta Sans", sans-serif',
-        fontSize: 10.5,
+        fontFamily: '"JetBrains Mono", "Plus Jakarta Sans", monospace',
+        fontSize: 9,
         fontWeight: '800',
-        fill: '#f7f2ea'
+        letterSpacing: 0.45,
+        fill: '#f4ebda',
+        stroke: { color: '#1e2230', width: 2 }
       })
     });
-    t.resolution = 2;
+    t.resolution = 3;
     t.anchor.set(0.5);
-    const w = Math.ceil(t.width) + 14;
-    const h = 18;
-    bg.roundRect(-w / 2, -h / 2, w, h, 8).fill({ color: 0x161820, alpha: 0.82 }).stroke({ width: 1, color: borderColor, alpha: 0.8 });
+    const w = Math.ceil(t.width) + 20;
+    const h = 20;
+    // A distinct location plate: warm brass keyline, dark slate glass, and a tiny top glint.
+    bg.roundRect(-w / 2, -h / 2, w, h, 5)
+      .fill({ color: 0x1e2230, alpha: 0.91 })
+      .stroke({ width: 1, color: borderColor, alpha: 0.92 });
+    bg.roundRect(-w / 2 + 3, -h / 2 + 2, w - 6, 1, 1)
+      .fill({ color: 0xf4ebda, alpha: 0.16 });
     c.addChild(bg, t);
     return c;
   }
@@ -1875,9 +1882,9 @@ export class PixiGameEngine {
       shadow.anchor.set(0.5);
       shadow.x = (CHARACTER_FOOT.left + CHARACTER_FOOT.right) / 2;
       shadow.y = CHARACTER_FOOT.bottom;
-      shadow.width = 28;
-      shadow.height = 12;
-      shadow.alpha = 0.48;
+      shadow.width = 30;
+      shadow.height = 13;
+      shadow.alpha = 0.54;
 
       const frames = this.getCharFrames(spec);
       const sprite = new Sprite(frames[0][0]);
@@ -1903,11 +1910,12 @@ export class PixiGameEngine {
         lt.anchor.set(0.5);
         const bw = Math.ceil(lt.width) + 14;
         lbg
-          .roundRect(-bw / 2, -9.5, bw, 18, 9)
-          .fill({ color: 0x241e1c, alpha: 0.82 })
-          .stroke({ width: 1, color: 0xd6c29d, alpha: 0.45 });
+          .roundRect(-bw / 2, -8.5, bw, 17, 5)
+          .fill({ color: 0x202b35, alpha: 0.88 })
+          .stroke({ width: 1, color: 0xb9a27a, alpha: 0.68 });
+        lbg.roundRect(-bw / 2 + 3, -6, 2, 12, 1).fill({ color: 0xddae52, alpha: 0.95 });
         lc.x = 16;
-        lc.y = -21;
+        lc.y = -25;
         lc.addChild(lbg, lt);
         container.addChild(lc);
         node.labelContainer = lc;
