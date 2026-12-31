@@ -266,7 +266,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
   const xpPct = Math.min(100, Math.round((state.player.xp / Math.max(1, state.player.xpNext)) * 100));
 
   const glassCard =
-    'rounded-[12px] border border-[#e8c987]/45 bg-[#161820]/78 shadow-[0_8px_24px_rgba(12,8,7,0.42)] backdrop-blur-[6px]';
+    'rounded-[12px] border border-[#d9bd83]/55 bg-[#292725]/82 shadow-[0_8px_24px_rgba(12,8,7,0.42)] backdrop-blur-[6px]';
 
   return (
     <>
@@ -375,7 +375,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       </div>
 
       {/* TOP-CENTER: Slim Horizontal Capsule Status Bar (6 Colored Pixel Icons + %) */}
-      <div className="pointer-events-auto absolute top-3 left-1/2 z-20 hidden -translate-x-1/2 md:flex items-center gap-1 rounded-full border border-[#d6c29d]/38 bg-[#241e1c]/82 px-2 py-1.5 shadow-[0_8px_24px_rgba(12,8,7,0.42)] backdrop-blur-[6px]">
+      <div className="pointer-events-auto absolute top-3 left-1/2 z-20 hidden -translate-x-1/2 md:flex items-center gap-1 rounded-full border border-[#d9bd83]/48 bg-[#292725]/86 px-2 py-1.5 shadow-[0_8px_24px_rgba(12,8,7,0.42)] backdrop-blur-[6px]">
         {needsList.map((n) => {
           const val = Math.round(state.player.needs[n.key]);
           const isLow = val <= 30;
@@ -442,7 +442,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       </div>
 
       {/* BOTTOM-CENTER: Floating App Dock (6 Rounded-Square Buttons — NO Duplicate Map Button) */}
-      <div className="pointer-events-auto absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-[16px] border border-[#d6c29d]/38 bg-[#241e1c]/84 px-2.5 py-1.5 shadow-[0_10px_28px_rgba(12,8,7,0.52)] backdrop-blur-[8px]">
+      <div className="pointer-events-auto absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-[16px] border border-[#d9bd83]/48 bg-[#292725]/88 px-2.5 py-1.5 shadow-[0_10px_28px_rgba(12,8,7,0.52)] backdrop-blur-[8px]">
         {[
           { label: 'Ponsel (E)', icon: 'phone', onClick: onOpenPhone, badge: state.phone.unread },
           { label: 'Tas', icon: 'bag', onClick: onOpenBag },
@@ -481,7 +481,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         title="Buka Peta [M]"
         className="pointer-events-auto absolute right-3 bottom-3 z-20 flex cursor-pointer flex-col items-center gap-1 group"
       >
-        <div className="relative h-[108px] w-[108px] sm:h-[118px] sm:w-[118px] overflow-hidden rounded-full border-2 border-[#d6c29d]/55 bg-[#1b1715]/90 shadow-[0_10px_28px_rgba(12,8,7,0.58),inset_0_0_0_2px_rgba(36,30,28,0.85)] transition group-hover:border-[#f2d085]">
+        <div className="relative h-[108px] w-[108px] sm:h-[118px] sm:w-[118px] overflow-hidden rounded-full border-2 border-[#d9bd83]/65 bg-[#292725]/92 shadow-[0_10px_28px_rgba(12,8,7,0.58),inset_0_0_0_2px_rgba(36,30,28,0.85)] transition group-hover:border-[#f2d085]">
           <canvas
             ref={minimapRef}
             width={144}
