@@ -30,7 +30,7 @@ export const VISUAL_PALETTE = {
 
 export const VISUAL_METRICS = {
   baseWidth: 640, baseHeight: 360, tile: 32,
-  characterWidth: 32, characterHeight: 48,
+  characterWidth: 24, characterHeight: 36,
   footHitboxWidth: 16, footHitboxHeight: 8,
   motorWidth: 48, motorHeight: 40,
   carWidth: 96, carHeight: 56,
@@ -74,7 +74,7 @@ export const VEHICLE_VARIANTS = [
 ] as const;
 
 export const CHARACTER_FOOT = {
-  left: 8, right: 24, top: 36, bottom: 44, sortOffset: 44
+  left: 8, right: 24, top: 28, bottom: 36, sortOffset: 36
 } as const;
 
 /** Ground-only bounds keep sprite art from colliding with world geometry. */
