@@ -90,10 +90,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
             if (e.target === e.currentTarget) setModal(null);
           }}
         >
-          <div className="w-full max-w-[440px] rounded-lg border-2 border-[#c98c50] bg-[#1e1516] p-5 text-[#fdf4e3] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
-            <div className="mb-4 flex items-center justify-between border-b border-[#4d3426] pb-2">
+          <div className="w-full max-w-[440px] rounded-lg border-2 border-[#ddae52] bg-[#1e2230] p-5 text-[#fdf4e3] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#514039] pb-2">
               <div>
-                <h2 className="text-base font-extrabold text-[#ffd166]">Buat Karakter Perantau</h2>
+                <h2 className="text-base font-extrabold text-[#ddae52]">Buat Karakter Perantau</h2>
                 <p className="text-[11px] text-[#cbb6a0]">
                   Atur identitasmu sebelum menginjakkan kaki di Kos Mawar Tebet
                 </p>
@@ -101,7 +101,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="cursor-pointer rounded bg-[#362724] px-2.5 py-1 text-xs font-bold text-[#ffd166]"
+                className="cursor-pointer rounded bg-[#29313e] px-2.5 py-1 text-xs font-bold text-[#ddae52]"
               >
                 ✖
               </button>
@@ -118,7 +118,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
                   maxLength={16}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded border border-[#8a5b3c] bg-[#140f10] px-3 py-2 text-sm text-white outline-none focus:border-[#ffd166]"
+                  className="w-full rounded border border-[#6e4532] bg-[#151a25] px-3 py-2 text-sm text-white outline-none focus:border-[#ddae52]"
                 />
               </div>
 
@@ -131,7 +131,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
                     id="inp-gender"
                     value={gender}
                     onChange={(e) => setGender(e.target.value as Gender)}
-                    className="w-full rounded border border-[#8a5b3c] bg-[#140f10] px-2.5 py-2 text-xs text-white outline-none focus:border-[#ffd166]"
+                    className="w-full rounded border border-[#6e4532] bg-[#151a25] px-2.5 py-2 text-xs text-white outline-none focus:border-[#ddae52]"
                   >
                     <option value="pria">Pria Kantoran</option>
                     <option value="wanita">Wanita Kantoran</option>
@@ -146,7 +146,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
                     id="inp-outfit"
                     value={outfit}
                     onChange={(e) => setOutfit(e.target.value as OutfitId)}
-                    className="w-full rounded border border-[#8a5b3c] bg-[#140f10] px-2.5 py-2 text-xs text-white outline-none focus:border-[#ffd166]"
+                    className="w-full rounded border border-[#6e4532] bg-[#151a25] px-2.5 py-2 text-xs text-white outline-none focus:border-[#ddae52]"
                   >
                     <option value="casual_blue">Kemeja Biru Muda</option>
                     <option value="casual_sage">Kaos & Jaket Sage</option>
@@ -160,7 +160,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
               <button
                 type="button"
                 onClick={() => onStartNew(name, gender, outfit)}
-                className="flex-1 cursor-pointer rounded border-2 border-[#ffd166] bg-[#b86a27] py-2.5 text-sm font-extrabold text-white transition hover:bg-[#d47e33]"
+                className="flex-1 cursor-pointer rounded border-2 border-[#ddae52] bg-[#a06c47] py-2.5 text-sm font-extrabold text-white transition hover:bg-[#c99566]"
               >
                 Berangkat ke Jakarta ▶
               </button>
@@ -184,19 +184,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
             if (e.target === e.currentTarget) setModal(null);
           }}
         >
-          <div className="w-full max-w-[430px] space-y-4 rounded-lg border-2 border-[#c98c50] bg-[#1e1516] p-5 text-xs text-[#fdf4e3] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
-            <div className="flex items-center justify-between border-b border-[#4d3426] pb-2">
-              <h2 className="text-base font-extrabold text-[#ffd166]">⚙️ Pengaturan & Kontrol</h2>
+          <div className="w-full max-w-[430px] space-y-4 rounded-lg border-2 border-[#ddae52] bg-[#1e2230] p-5 text-xs text-[#fdf4e3] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+            <div className="flex items-center justify-between border-b border-[#514039] pb-2">
+              <h2 className="text-base font-extrabold text-[#ddae52]">⚙️ Pengaturan & Kontrol</h2>
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="cursor-pointer rounded bg-[#362724] px-2.5 py-1 text-xs font-bold text-[#ffd166]"
+                className="cursor-pointer rounded bg-[#29313e] px-2.5 py-1 text-xs font-bold text-[#ddae52]"
               >
                 ✖
               </button>
             </div>
 
-            <div className="space-y-2.5 rounded border border-[#5c3e2e] bg-[#140f10] p-3">
+            <div className="space-y-2.5 rounded border border-[#5c3e2e] bg-[#151a25] p-3">
               <label className="flex items-center justify-between gap-3">
                 <span>Musik Latar (BGM)</span>
                 <input
@@ -241,8 +241,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
               </label>
             </div>
 
-            <div className="space-y-1.5 rounded border border-[#5c3e2e] bg-[#140f10] p-3 leading-relaxed text-[#dfd0be]">
-              <div className="font-bold text-[#ffd166]">Panduan Tombol:</div>
+            <div className="space-y-1.5 rounded border border-[#5c3e2e] bg-[#151a25] p-3 leading-relaxed text-[#dfd0be]">
+              <div className="font-bold text-[#ddae52]">Panduan Tombol:</div>
               <div>• <strong>WASD / Tombol Panah</strong>: Berjalan & jelajahi bangunan</div>
               <div>• <strong>SPACE</strong>: Berinteraksi, bicara NPC, masuk gedung & memancing</div>
               <div>• <strong>E</strong>: Buka Ponsel NusaPhone OS (KerjaKuy, ChatKu, Relasi, OjolGo)</div>
@@ -254,7 +254,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
             <button
               type="button"
               onClick={() => setModal(null)}
-              className="w-full cursor-pointer rounded bg-[#b86a27] py-2 font-bold text-white hover:bg-[#d47e33]"
+              className="w-full cursor-pointer rounded bg-[#a06c47] py-2 font-bold text-white hover:bg-[#c99566]"
             >
               Tutup
             </button>
@@ -270,13 +270,13 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
             if (e.target === e.currentTarget) setModal(null);
           }}
         >
-          <div className="w-full max-w-[440px] space-y-3 rounded-lg border-2 border-[#c98c50] bg-[#1e1516] p-5 text-xs text-[#fdf4e3] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
-            <div className="flex items-center justify-between border-b border-[#4d3426] pb-2">
-              <h2 className="text-base font-extrabold text-[#ffd166]">📖 Tentang Budak Korporat</h2>
+          <div className="w-full max-w-[440px] space-y-3 rounded-lg border-2 border-[#ddae52] bg-[#1e2230] p-5 text-xs text-[#fdf4e3] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+            <div className="flex items-center justify-between border-b border-[#514039] pb-2">
+              <h2 className="text-base font-extrabold text-[#ddae52]">📖 Tentang Budak Korporat</h2>
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="cursor-pointer rounded bg-[#362724] px-2.5 py-1 text-xs font-bold text-[#ffd166]"
+                className="cursor-pointer rounded bg-[#29313e] px-2.5 py-1 text-xs font-bold text-[#ddae52]"
               >
                 ✖
               </button>
@@ -284,7 +284,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
             <p className="leading-relaxed text-[#dfd0be]">
               Mulai dari kamar kos sederhana di Tebet, bangun kariermu di Menara Nusantara, kelola kesehatan & keuangan 12 bulan penuh tahun demi tahun, bangun kisah cinta bersama karakter favorit hingga berpacaran resmi, berlibur ke Puncak & Pantai, lalu pulang melepas rindu bersama Ibu dan Ayah di Desa Mekar Sari.
             </p>
-            <div className="rounded border border-[#5c3e2e] bg-[#140f10] p-3 space-y-1 text-[#9be0d6]">
+            <div className="rounded border border-[#5c3e2e] bg-[#151a25] p-3 space-y-1 text-[#9be0d6]">
               <div>• 5 Wilayah Luas: Tebet, Sudirman, Desa Mekar Sari, Puncak Pinus, Pantai Senja</div>
               <div>• 14 Interior Bangunan Penuh Detail &amp; Warga Berbeda per Daerah</div>
               <div>• 8 Love Interest dengan Pacaran Resmi di Kedekatan 100</div>
@@ -293,7 +293,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
             <button
               type="button"
               onClick={() => setModal(null)}
-              className="w-full cursor-pointer rounded bg-[#b86a27] py-2 font-bold text-white hover:bg-[#d47e33]"
+              className="w-full cursor-pointer rounded bg-[#a06c47] py-2 font-bold text-white hover:bg-[#c99566]"
             >
               Kembali
             </button>
