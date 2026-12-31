@@ -1,0 +1,6 @@
+{
+  "name": "Budak Korporat: Metropolitan Life",
+  "description": "Game RPG simulasi kehidupan pekerja urban Indonesia bergaya pixel-art dengan sistem karier, transportasi umum, relasi sosial, dan smartphone interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
