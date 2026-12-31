@@ -1507,7 +1507,19 @@ export class PixiGameEngine {
     this.foregroundLayer.addChild(south);
 
     if (map.exitPos) {
-      this.addLight(map.exitPos.x * TILE + 16, map.exitPos.y * TILE + 24, 64, 0xffe49e, 0.26, 0.1);
+      const cx = map.exitPos.x * TILE + TILE / 2;
+      const cy = wallY - 13;
+      this.addLight(cx, map.exitPos.y * TILE + 24, 84, 0xffe49e, 0.34, 0.1);
+      // A consistent, unmistakable exit marker is drawn in every interior.
+      const exitBadge = this.createWorldBadge('KELUAR  •  E', 0xffd166);
+      exitBadge.scale.set(0.78);
+      exitBadge.x = cx;
+      exitBadge.y = cy;
+      this.foregroundLayer.addChild(exitBadge);
+      const arrow = new Graphics();
+      arrow.moveTo(cx - 7, wallY - 8).lineTo(cx, wallY - 2).lineTo(cx + 7, wallY - 8)
+        .stroke({ width: 3, color: 0xffd166, alpha: 0.95 });
+      this.foregroundLayer.addChild(arrow);
     }
   }
 
