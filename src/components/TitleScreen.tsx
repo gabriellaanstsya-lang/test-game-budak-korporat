@@ -18,7 +18,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
   const [audioUi, setAudioUi] = useState({ bgm: AUDIO.bgmVol, sfx: AUDIO.sfxVol, muted: AUDIO.muted });
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#100d18]">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[#17151a]">
       {/* Full-bleed Pixel Art Jakarta at Dusk Backdrop */}
       <img
         src="/assets/aistudio/Budak_Korporat__Jakarta_at_Dusk_e5d39484.png"
@@ -27,12 +27,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ hasSave, onStartNew, o
       />
 
       {/* Localized Bottom-Left Scrim so Buttons Pop Without Covering Monas, LRT, or Built-in Logo */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#17111b]/88 via-[#17121d]/34 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#211a1a]/82 via-[#24202a]/28 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0b0812]/90 via-[#0b0812]/40 to-transparent" />
 
       {/* Left Foreground RPG Main Menu Column (Positioned below built-in top-left artwork logo) */}
       <div className="relative z-10 flex h-full w-full flex-col justify-end p-5 sm:max-w-[430px] sm:p-8 lg:pb-10">
-        <div className="mb-3 rounded-xl border border-[#d9b36c]/45 bg-[#171820]/78 px-3.5 py-2.5 shadow-[0_12px_32px_rgba(8,7,12,0.38)] backdrop-blur-md">
+        <div className="mb-3 rounded-xl border border-[#d9bd83]/55 bg-[#292725]/76 px-3.5 py-2.5 shadow-[0_12px_32px_rgba(8,7,12,0.38)] backdrop-blur-md">
           <div className="text-[11px] font-bold tracking-[0.18em] text-[#ffd166] uppercase">
             Simulasi Hidup &amp; Karier Jakarta
           </div>
