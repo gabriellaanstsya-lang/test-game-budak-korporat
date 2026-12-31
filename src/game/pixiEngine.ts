@@ -332,7 +332,7 @@ export class PixiGameEngine {
       width: VIEW_W,
       height: VIEW_H,
       backgroundColor: 0x12101a,
-      antialias: false,
+      antialias: true,
       resolution: Math.min(2, window.devicePixelRatio || 1),
       autoDensity: true,
       preference: 'webgl'
@@ -374,7 +374,7 @@ export class PixiGameEngine {
       uniqueUrls.map(async (url) => {
         try {
           const baseTex = await Assets.load<Texture>(url);
-          baseTex.source.scaleMode = 'nearest';
+          baseTex.source.scaleMode = 'linear';
           loadedBase.set(url, baseTex);
         } catch {
           // Graceful procedural fallback stays active if image fails
@@ -448,7 +448,7 @@ export class PixiGameEngine {
     if (cached) return cached;
     const sheet = ART.getCharSheet(spec);
     const base = Texture.from(sheet);
-    base.source.scaleMode = 'nearest';
+    base.source.scaleMode = 'linear';
     const grid: Texture[][] = [];
     for (let r = 0; r < 4; r++) {
       const row: Texture[] = [];
@@ -1903,14 +1903,14 @@ export class PixiGameEngine {
       shadow.anchor.set(0.5);
       shadow.x = (CHARACTER_FOOT.left + CHARACTER_FOOT.right) / 2;
       shadow.y = CHARACTER_FOOT.bottom;
-      shadow.width = 30;
-      shadow.height = 13;
+      shadow.width = 23;
+      shadow.height = 10;
       shadow.alpha = 0.54;
 
       const frames = this.getCharFrames(spec);
       const sprite = new Sprite(frames[0][0]);
-      sprite.width = 32;
-      sprite.height = 48;
+      sprite.width = 24;
+      sprite.height = 36;
       container.addChild(shadow, sprite);
 
       node = { container, shadow, sprite };
@@ -1936,7 +1936,7 @@ export class PixiGameEngine {
           .stroke({ width: 1, color: 0xb9a27a, alpha: 0.68 });
         lbg.roundRect(-bw / 2 + 3, -6, 2, 12, 1).fill({ color: 0xddae52, alpha: 0.95 });
         lc.x = 16;
-        lc.y = -25;
+        lc.y = -23;
         lc.addChild(lbg, lt);
         container.addChild(lc);
         node.labelContainer = lc;
@@ -1962,17 +1962,17 @@ export class PixiGameEngine {
     const frames = this.getCharFrames(spec);
     const row = { down: 0, up: 1, left: 2, right: 3 }[dir] || 0;
     node.sprite.texture = frames[row][frame % 3];
-    node.sprite.x = 0;
-    const baseY = pose === 'sit' || pose === 'work' ? -11 : -14;
+    node.sprite.x = 4;
+    const baseY = pose === 'sit' || pose === 'work' ? 1 : -2;
     if (pose === 'stand') {
       const breathe = 1 + Math.sin(performance.now() * 0.0032 + x * 0.05) * 0.018;
-      const h = 48 * breathe;
-      node.sprite.width = 32;
+      const h = 36 * breathe;
+      node.sprite.width = 24;
       node.sprite.height = h;
-      node.sprite.y = baseY - (h - 48);
+      node.sprite.y = baseY - (h - 36);
     } else {
-      node.sprite.width = 32;
-      node.sprite.height = 48;
+      node.sprite.width = 24;
+      node.sprite.height = 36;
       node.sprite.y = baseY;
     }
     node.container.x = Math.round(x);
