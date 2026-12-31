@@ -866,8 +866,12 @@ export function buildWorldMaps(): Record<string, GameMap> {
     // Furniture marked solid must participate in the same tile collision grid as room walls.
     // Previously these props were rendered but never stamped, allowing the player to walk through them.
     stampProps(furnitures, col);
-    // The doorway is the only intentional opening in the bottom wall.
-    col[exitY][exitX] = 0;
+    // A real doorway must cut through BOTH the walkable threshold and the south wall.
+    // exitY is the interior approach tile; the wall itself is row h - 1.
+    // Clear after stamping props so no furniture can accidentally seal the exit.
+    const doorwayX = Math.max(1, Math.min(w - 2, exitX));
+    if (col[exitY]) col[exitY][doorwayX] = 0;
+    if (col[h - 1]) col[h - 1][doorwayX] = 0;
     // Keep only outer cutaway room walls and explicitly solid furniture collidable.
     const list = [...interactables, { x: exitX, y: exitY, label: 'Keluar Bangunan', actionId: exitActionId }];
     maps[id] = {
