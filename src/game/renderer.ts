@@ -214,7 +214,9 @@ export function renderGameFrame(
   frozen: boolean
 ) {
   const map = MAPS[state.mapId];
-  ctx.imageSmoothingEnabled = false;
+  // Soft 16-bit presentation: retain pixel-art source shapes while allowing gentle resampling.
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.fillStyle = map.outdoor ? '#1b261c' : '#1b1821';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
