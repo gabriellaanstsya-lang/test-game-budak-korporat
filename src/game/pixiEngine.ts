@@ -566,6 +566,10 @@ export class PixiGameEngine {
         }
       }
 
+      // Dense, deterministic micro-detail pass: grass blades, stone flecks and road wear.
+      // It sits above the tile atlas but below props/buildings/actors, so every outdoor district benefits.
+      if (map.outdoor) this.buildGroundDetailPass(map);
+
       if (map.outdoor) {
         this.buildEnvironmentTransitions(map);
       }
@@ -987,6 +991,75 @@ export class PixiGameEngine {
     if (map.exitPos) {
       this.addLight(map.exitPos.x * TILE + 16, map.exitPos.y * TILE + 26, 56, 0xffe49e, 0.22, 0);
     }
+  }
+
+  /** Adds small hand-placed-looking pixel details to every outdoor map without changing collision or map data. */
+  private buildGroundDetailPass(map: GameMap) {
+    const details = new Graphics();
+    const tileSize = TILE;
+    const palette = {
+      grass: [0x8dbb69, 0x3e6a3c, 0xd8c77b, 0xe7a2a6],
+      stone: [0xd8c9b5, 0x8e8176, 0xf0e2cc],
+      asphalt: [0x59616b, 0x252b34, 0x85817b],
+      sand: [0xe8d1a0, 0xb99b6b, 0xf4dfb5]
+    };
+    const hash = (x: number, y: number, salt: number) => {
+      let n = (x * 374761393 + y * 668265263 + salt * 1442695041) | 0;
+      n = Math.imul(n ^ (n >>> 13), 1274126177);
+      return (n ^ (n >>> 16)) >>> 0;
+    };
+
+    for (let y = 0; y < map.h; y++) {
+      for (let x = 0; x < map.w; x++) {
+        const kind = map.ground[y]?.[x] || '';
+        const seed = hash(x, y, map.id.length);
+        const ox = x * tileSize;
+        const oy = y * tileSize;
+        if (kind.startsWith('grass')) {
+          // Short clover/grass tufts with occasional tiny flowers; deterministic per tile.
+          for (let i = 0; i < 3; i++) {
+            const h = hash(x + i * 7, y + i * 11, seed);
+            const px = ox + 4 + (h % 23);
+            const py = oy + 5 + ((h >>> 5) % 21);
+            const green = palette.grass[(h >>> 9) % 2];
+            details.rect(px, py, 2, 3).fill({ color: green, alpha: 0.52 });
+            details.rect(px + 2, py + 1, 2, 2).fill({ color: 0xa3c875, alpha: 0.42 });
+            if ((h % 17) === 0) {
+              details.rect(px + 1, py - 2, 2, 2).fill({ color: palette.grass[2], alpha: 0.78 });
+              details.rect(px - 1, py, 2, 2).fill({ color: palette.grass[3], alpha: 0.68 });
+            }
+          }
+        } else if (kind === 'path' || kind === 'sand' || kind === 'sand_wet') {
+          // Irregular warm stone/sand chips that break up large flat ground patches.
+          for (let i = 0; i < 3; i++) {
+            const h = hash(x + i * 13, y + i * 5, seed);
+            const px = ox + 3 + (h % 25);
+            const py = oy + 3 + ((h >>> 6) % 25);
+            const col = kind.startsWith('sand') ? palette.sand[(h >>> 11) % 3] : palette.stone[(h >>> 11) % 3];
+            details.rect(px, py, 3 + (h % 3), 2).fill({ color: col, alpha: 0.34 });
+            details.rect(px + 1, py - 1, 2, 1).fill({ color: 0xfff0d8, alpha: 0.25 });
+          }
+        } else if (kind === 'sidewalk' || kind === 'sidewalk_tactile') {
+          // Fine grout highlights and occasional worn paver corners.
+          if ((seed % 3) === 0) {
+            const px = ox + 4 + ((seed >>> 4) % 20);
+            const py = oy + 5 + ((seed >>> 9) % 20);
+            details.rect(px, py, 7, 1).fill({ color: 0xeee2d3, alpha: 0.34 });
+            details.rect(px + 1, py + 1, 5, 1).fill({ color: 0x776d69, alpha: 0.22 });
+          }
+        } else if (kind === 'road' || kind === 'busway') {
+          // Asphalt aggregate and faint tire scuffs; avoid crossing/paint tiles.
+          for (let i = 0; i < 2; i++) {
+            const h = hash(x + i * 3, y + i * 17, seed);
+            const px = ox + 5 + (h % 22);
+            const py = oy + 5 + ((h >>> 7) % 22);
+            details.rect(px, py, 3 + (h % 3), 1).fill({ color: palette.asphalt[(h >>> 12) % 3], alpha: 0.32 });
+          }
+        }
+      }
+    }
+    details.alpha = 0.88;
+    this.groundLayer.addChild(details);
   }
 
   private buildEnvironmentTransitions(map: GameMap) {
