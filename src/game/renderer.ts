@@ -655,9 +655,10 @@ function drawCharacter(
   const sheet = ART.getCharSheet(spec);
   const row = { down: 0, up: 1, left: 2, right: 3 }[dir] || 0;
   // Offset -14px upward so feet sit squarely inside tile (tx, ty) Stardew-style
-  let drawY = y - 14;
-  if (pose === 'sit' || pose === 'work') drawY += 3;
-  ctx.drawImage(sheet, frame * 32, row * 48, 32, 48, Math.round(x), Math.round(drawY), 32, 48);
+  let drawY = y - 2;
+  if (pose === 'sit' || pose === 'work') drawY += 2;
+  // 24x36 characters sit naturally beside 32px furniture tiles without dominating the room.
+  ctx.drawImage(sheet, frame * 32, row * 48, 32, 48, Math.round(x + 4), Math.round(drawY), 24, 36);
 }
 
 function drawTree(ctx: CanvasRenderingContext2D, x: number, y: number, tSec: number) {
