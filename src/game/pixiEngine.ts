@@ -109,7 +109,7 @@ const BG_KAFE: BackdropConfig = {
   h: 995
 };
 
-const INTERIOR_BACKDROPS: Record<string, BackdropConfig> = {
+const INTERIOR_BACKDROPS: Partial<Record<string, BackdropConfig>> = {
   // Core 4 reference interiors + Warung Madura & Bathroom
   kamar_kos: {
     url: '/assets/aistudio/Cozy_Pixel-Art_Studio_Room_a38eddf3.png',
@@ -160,7 +160,7 @@ const INTERIOR_BACKDROPS: Record<string, BackdropConfig> = {
   coworking_kota: { ...BG_OFFICE, tint: 0xf7eee3 },
   kantor_properti: { ...BG_OFFICE, tint: 0xf5efe6 },
   // Bank, gym and clinic must not inherit a generic office scene.
-  bank_pusat: undefined as unknown as BackdropConfig,
+  bank_pusat: undefined,
 
   // Clinic, Gym, Cinema Lobby & Theater Auditorium
   klinik: {
@@ -368,7 +368,7 @@ export class PixiGameEngine {
     this.transitLayer.visible = false;
 
     // Preload calibrated pixel-art interior scenes in parallel (deduplicating shared URLs)
-    const uniqueUrls = Array.from(new Set(Object.values(INTERIOR_BACKDROPS).filter(Boolean).map((c) => c.url)));
+    const uniqueUrls = Array.from(new Set(Object.values(INTERIOR_BACKDROPS).filter((c): c is BackdropConfig => Boolean(c)).map((c) => c.url)));
     const loadedBase = new Map<string, Texture>();
     await Promise.all(
       uniqueUrls.map(async (url) => {
