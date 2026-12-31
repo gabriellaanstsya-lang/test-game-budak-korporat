@@ -619,7 +619,7 @@ function drawAmbientActor(
   ctx.save();
   ctx.fillStyle = 'rgba(38, 31, 29, 0.24)';
   ctx.beginPath();
-  ctx.ellipse(Math.round(x + 16), Math.round(y + 49), 13, 4, 0, 0, Math.PI * 2);
+  ctx.ellipse(Math.round(x + 16), Math.round(y + 29), 13, 4, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
   drawCharacter(ctx, amb.spec, x, y, dir, frame, amb.pose);
