@@ -1996,20 +1996,30 @@ export class PixiGameEngine {
     this.colorFilter.reset();
     if (map.outdoor) {
       if (state.weather === 'Hujan') {
-        this.colorFilter.brightness(0.92, true);
-        this.colorFilter.saturate(-0.14, true);
+        // Rain cools the slate palette without crushing detail into muddy greys.
+        this.colorFilter.brightness(0.94, true);
+        this.colorFilter.saturate(-0.18, true);
+        this.colorFilter.contrast(0.045, true);
       } else if (isNight) {
-        this.colorFilter.brightness(0.84, true);
-        this.colorFilter.contrast(0.06, true);
+        // Deep blue-hour grade; warm lamps remain readable against cool shadows.
+        this.colorFilter.brightness(0.86, true);
+        this.colorFilter.saturate(-0.035, true);
+        this.colorFilter.contrast(0.075, true);
       } else if (isDusk) {
-        this.colorFilter.saturate(0.18, true);
-        this.colorFilter.brightness(1.02, true);
+        // Golden-hour warmth is restrained so foliage, signage and skin tones stay distinct.
+        this.colorFilter.saturate(0.12, true);
+        this.colorFilter.brightness(1.025, true);
+        this.colorFilter.contrast(0.045, true);
       } else {
-        this.colorFilter.saturate(0.1, true);
+        this.colorFilter.saturate(0.035, true);
+        this.colorFilter.brightness(1.015, true);
+        this.colorFilter.contrast(0.04, true);
       }
     } else {
-      this.colorFilter.saturate(0.08, true);
-      this.colorFilter.contrast(0.03, true);
+      // Interiors share the same cream/slate grade, with a little extra material definition.
+      this.colorFilter.saturate(0.035, true);
+      this.colorFilter.brightness(1.012, true);
+      this.colorFilter.contrast(0.045, true);
     }
 
     // 1. Dynamic Zoom + Velocity Look-Ahead Smooth Lerped Camera
