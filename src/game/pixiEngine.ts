@@ -312,7 +312,7 @@ export class PixiGameEngine {
       width: VIEW_W,
       height: VIEW_H,
       backgroundColor: 0x12101a,
-      antialias: true,
+      antialias: false,
       resolution: Math.min(2, window.devicePixelRatio || 1),
       autoDensity: true,
       preference: 'webgl'
