@@ -1,6 +1,7 @@
 import { ART } from './art';
 import { NPCS, TILE, VIEW_H, VIEW_W } from './data';
 import { MAPS } from './maps';
+import { getCharacterDepth, getCharacterFootBounds } from './visualBible';
 import {
   AmbientActor,
   BuildingDef,
@@ -35,11 +36,12 @@ export function getActiveNPCsInMap(state: GameState, mapId: string): ActiveNpc[]
 }
 
 export function collidesAt(map: GameMap, px: number, py: number): boolean {
-  // Foot hitbox sits strictly inside the character's 32x32 ground tile (visual sprite extends 12px above)
-  const left = Math.floor((px + 7) / TILE);
-  const right = Math.floor((px + 24) / TILE);
-  const top = Math.floor((py + 18) / TILE);
-  const bottom = Math.floor((py + 30) / TILE);
+  // Collision uses the same ground-contact footprint as the render/depth anchor.
+  const foot = getCharacterFootBounds(px, py);
+  const left = Math.floor(foot.left / TILE);
+  const right = Math.floor(foot.right / TILE);
+  const top = Math.floor(foot.top / TILE);
+  const bottom = Math.floor(foot.bottom / TILE);
   for (let ty = top; ty <= bottom; ty++) {
     for (let tx = left; tx <= right; tx++) {
       if (tx < 0 || ty < 0 || tx >= map.w || ty >= map.h) return true;
@@ -280,7 +282,7 @@ export function renderGameFrame(
   }
 
   entities.push({
-    ySort: state.player.y + 30,
+    ySort: getCharacterDepth(state.player.y),
     draw: () =>
       drawCharacter(
         ctx,
@@ -298,7 +300,7 @@ export function renderGameFrame(
     const nx = item.tx * TILE;
     const ny = item.ty * TILE;
     entities.push({
-      ySort: ny + 30,
+      ySort: getCharacterDepth(ny),
       draw: () => {
         drawCharacter(ctx, item.npc.spec, nx, ny, 'down', 0, 'stand');
         drawPillLabel(
@@ -335,7 +337,7 @@ export function renderGameFrame(
     }
 
     entities.push({
-      ySort: ay + 30,
+      ySort: getCharacterDepth(ay),
       draw: () => drawAmbientActor(ctx, amb, ax, ay, dir, frame, tSec)
     });
   }

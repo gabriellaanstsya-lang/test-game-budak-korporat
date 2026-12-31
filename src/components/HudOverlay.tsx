@@ -396,16 +396,17 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         })}
       </div>
 
-      {/* Mobile Compact Needs Fallback (shown only below md breakpoint) */}
-      <div className="pointer-events-auto absolute top-3 left-1/2 z-20 flex -translate-x-1/2 md:hidden items-center gap-1 rounded-full border border-[#d6c29d]/35 bg-[#241e1c]/84 px-1.5 py-1 backdrop-blur-[4px]">
-        {needsList.slice(0, 4).map((n) => {
+      {/* Mobile compact needs fallback: keep all six needs visible without hiding data. */}
+      <div className="pointer-events-auto absolute top-3 left-1/2 z-20 flex max-w-[calc(100vw-270px)] -translate-x-1/2 flex-wrap items-center justify-center gap-0.5 rounded-2xl border border-[#d6c29d]/40 bg-[#241e1c]/88 px-1.5 py-1 backdrop-blur-[6px] md:hidden">
+        {needsList.map((n) => {
           const val = Math.round(state.player.needs[n.key]);
           const isLow = val <= 30;
           return (
             <div
               key={n.key}
-              className={`flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold font-mono-num ${
-                isLow ? 'border border-[#ef6343]/90 text-[#ffd7cc]' : 'text-[#f4ead9]'
+              title={`${n.label}: ${val}%`}
+              className={`flex items-center gap-0.5 rounded-full px-1 py-0.5 text-[9px] font-semibold font-mono-num ${
+                isLow ? 'border border-[#ef6343]/90 bg-[#3a1f1a]/70 text-[#ffd7cc]' : 'text-[#f4ead9]'
               }`}
             >
               <PixelIcon name={n.icon} className="h-3 w-3" />

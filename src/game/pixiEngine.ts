@@ -12,6 +12,7 @@ import {
 import { ART } from './art';
 import { NPCS, TILE, VIEW_H, VIEW_W } from './data';
 import { MAPS } from './maps';
+import { CHARACTER_FOOT, getCharacterDepth } from './visualBible';
 import {
   FLOOR_OR_WALL_PROP_TYPES,
   findNearestInteractable,
@@ -1799,10 +1800,11 @@ export class PixiGameEngine {
       const container = new Container();
       const shadow = new Sprite(this.shadowTex || Texture.EMPTY);
       shadow.anchor.set(0.5);
-      shadow.x = 16;
-      shadow.y = 30;
+      shadow.x = (CHARACTER_FOOT.left + CHARACTER_FOOT.right) / 2;
+      shadow.y = CHARACTER_FOOT.bottom;
       shadow.width = 28;
       shadow.height = 12;
+      shadow.alpha = 0.48;
 
       const frames = this.getCharFrames(spec);
       const sprite = new Sprite(frames[0][0]);
@@ -1873,7 +1875,7 @@ export class PixiGameEngine {
     }
     node.container.x = Math.round(x);
     node.container.y = Math.round(y);
-    node.container.zIndex = y + 30;
+    node.container.zIndex = Math.round(getCharacterDepth(y));
   }
 
   renderFrame(
