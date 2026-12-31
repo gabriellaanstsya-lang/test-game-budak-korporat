@@ -1964,18 +1964,18 @@ export class PixiGameEngine {
     const frames = this.getCharFrames(spec);
     const row = { down: 0, up: 1, left: 2, right: 3 }[dir] || 0;
     node.sprite.texture = frames[row][frame % 3];
-    node.sprite.x = 4;
+    node.sprite.x = -4;
     const baseY = pose === 'sit' || pose === 'work' ? 1 : -2;
     if (pose === 'stand') {
       const breathe = 1 + Math.sin(performance.now() * 0.0032 + x * 0.05) * 0.018;
-      const h = 36 * breathe;
-      node.sprite.width = 24;
+      const h = 60 * breathe;
+      node.sprite.width = 40;
       node.sprite.height = h;
-      node.sprite.y = baseY - (h - 36);
+      node.sprite.y = baseY - 24 - (h - 60);
     } else {
-      node.sprite.width = 24;
-      node.sprite.height = 36;
-      node.sprite.y = baseY;
+      node.sprite.width = 40;
+      node.sprite.height = 60;
+      node.sprite.y = baseY - 24;
     }
     node.container.x = Math.round(x);
     node.container.y = Math.round(y);
