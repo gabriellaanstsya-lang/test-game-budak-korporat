@@ -368,7 +368,7 @@ export class PixiGameEngine {
     this.transitLayer.visible = false;
 
     // Preload calibrated pixel-art interior scenes in parallel (deduplicating shared URLs)
-    const uniqueUrls = Array.from(new Set(Object.values(INTERIOR_BACKDROPS).map((c) => c.url)));
+    const uniqueUrls = Array.from(new Set(Object.values(INTERIOR_BACKDROPS).filter(Boolean).map((c) => c.url)));
     const loadedBase = new Map<string, Texture>();
     await Promise.all(
       uniqueUrls.map(async (url) => {
@@ -382,6 +382,7 @@ export class PixiGameEngine {
       })
     );
     for (const [id, cfg] of Object.entries(INTERIOR_BACKDROPS)) {
+      if (!cfg) continue;
       const baseTex = loadedBase.get(cfg.url);
       if (!baseTex) continue;
       const tex =
