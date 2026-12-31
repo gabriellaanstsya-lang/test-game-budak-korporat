@@ -619,7 +619,7 @@ function drawAmbientActor(
   ctx.save();
   ctx.fillStyle = 'rgba(38, 31, 29, 0.24)';
   ctx.beginPath();
-  ctx.ellipse(Math.round(x + 16), Math.round(y + 29), 10, 3, 0, 0, Math.PI * 2);
+  ctx.ellipse(Math.round(x + 16), Math.round(y + 49), 13, 4, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
   drawCharacter(ctx, amb.spec, x, y, dir, frame, amb.pose);
@@ -659,8 +659,8 @@ function drawCharacter(
   // Offset -14px upward so feet sit squarely inside tile (tx, ty) Stardew-style
   let drawY = y - 2;
   if (pose === 'sit' || pose === 'work') drawY += 2;
-  // 24x36 characters sit naturally beside 32px furniture tiles without dominating the room.
-  ctx.drawImage(sheet, frame * 32, row * 48, 32, 48, Math.round(x + 4), Math.round(drawY), 24, 36);
+  // Enlarged 40x60 display keeps the player readable against detailed interiors and street assets.
+  ctx.drawImage(sheet, frame * 32, row * 48, 32, 48, Math.round(x - 4), Math.round(drawY - 24), 40, 60);
 }
 
 function drawTree(ctx: CanvasRenderingContext2D, x: number, y: number, tSec: number) {
